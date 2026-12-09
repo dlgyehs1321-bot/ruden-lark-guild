@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>3. 주요 고객 명단 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Nanum+Pen+Script&amp;family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@600;700&amp;family=Song+Myung&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<style>
+  .head-seal{position:absolute;top:28px;right:22px;animation-name:head-stamp}
+  .sheet .sigil{width:min(340px,100%);margin-left:0;translate:-50% 0}
+  @keyframes head-stamp{from{opacity:0;transform:scale(1.25) rotate(-10deg)}}
+  .intro{margin:0 0 var(--s-3);text-align:center}
+  .intro-memo{text-align:center;margin:0 0 var(--s-3);color:var(--pen);font-size:15px;font-weight:600}
+  .card{padding:var(--s-7) 0 var(--s-5);scroll-margin-top:72px;position:relative;min-width:0}
+  .card + .card::before{content:"✦";position:absolute;top:var(--s-2);left:0;right:0;text-align:center;color:var(--brass);
+    background:linear-gradient(90deg,transparent,var(--brass),transparent) center/100% 1px no-repeat}
+  .card-photo{position:relative;margin:var(--s-4) var(--s-5) var(--s-5);background:#FFFDF6;padding:8px 8px 8px;box-shadow:0 6px 16px rgba(60,35,10,.3);transform:rotate(-1.2deg)}
+  .card:nth-child(even) .card-photo{transform:rotate(1.2deg)}
+  .card-photo img{aspect-ratio:3/4;object-fit:cover;width:100%}
+  .card-no{position:absolute;right:-6px;bottom:18px;background:var(--crimson);color:var(--bg);font-family:var(--font-latin);font-size:13px;font-weight:600;letter-spacing:.08em;padding:2px 10px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+  .card h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,6.6vw,29px);margin:0;line-height:1.35;text-align:center}
+  .card-line{margin:var(--s-1) 0 var(--s-4);text-align:center;color:var(--ink)}
+  .profile-row td{font-size:15px;line-height:1.5;background:#fff9ea70}
+  .profile-talent summary{display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;min-height:44px;cursor:pointer;
+    color:var(--guild);font-weight:600;list-style:none}
+  .profile-talent summary::-webkit-details-marker{display:none}
+  .profile-talent summary::after{content:"+";margin-left:auto;color:var(--guild);font-family:var(--font-text);font-size:19px}
+  .profile-talent[open] summary::after{content:"−"}
+  .profile-talent summary:focus-visible{outline:2px solid var(--guild);outline-offset:2px}
+  .profile-talent strong{border:1px solid #a17835;border-radius:2px;padding:2px 5px;background:#efe0bb;color:#413018}
+  .profile-talent dl{display:grid;grid-template-columns:auto auto;gap:4px 10px;margin:0;padding-top:7px;border-top:1px solid var(--line);font-size:14px}
+  .profile-talent dl div{display:flex;flex-wrap:wrap;gap:3px 8px}
+  .profile-talent .talent-wide{grid-column:1/-1}
+  .profile-talent dt,.profile-talent p{color:var(--muted)}
+  .profile-talent dt{font-weight:500}
+  .profile-talent dd{margin:0;font-weight:600}
+  .profile-talent p{font-size:14px;margin:5px 0 0}
+  .card .postit{margin:var(--s-5) var(--s-3) 0 auto;max-width:300px}
+  .card:nth-child(even) .postit{transform:rotate(-1.5deg)}
+  .mood{font-size:20px}
+</style>
+</head>
+<body data-page="3">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <span data-sigil style="top:20px;opacity:.05"></span>
+  <span class="seal seal--big head-seal" aria-label="열람 필수 봉인" style="width:68px;height:68px;font-size:14px">열람<br>필수</span>
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 3장</p>
+    <h1 class="doc-title">주요 고객 명단</h1>
+    <p class="doc-sub">3번 창구 중점 응대 대상 · 응대 카드 6매</p>
+  </header>
+  <div class="rule">✦</div>
+  <p class="intro">아래 고객은 3번 창구를 자주 찾는다. 응대 요령과 주의 사항을 먼저 읽을 것. 관계란은 장부에 적는 표시이며 첫 출근 기준이다.</p>
+  <p class="intro muted">타고난 재능은 모험가 등급이나 검술 단계와 별개다. 적히지 않은 원소는 F이며, 오라는 원소가 아니다.</p>
+  <p class="intro-memo">관계란은 매일 바뀌어요. 장부에 꼭 적어 두기!</p>
+
+  <div id="cards"></div>
+</main>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+</body>
+</html>

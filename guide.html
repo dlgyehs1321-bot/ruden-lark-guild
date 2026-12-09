@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>1. 근무지 안내 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;family=Song+Myung&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<style>
+  .sheet .sigil{width:min(340px,100%);margin-left:0;translate:-50% 0;pointer-events:none}
+  .guide-sec + .guide-sec{margin-top:var(--s-6);border-top:1px solid var(--line)}
+  .guide-sec .chapter{margin-top:var(--s-5)}
+  .guide-sec h3{font:700 18px/1.4 var(--font-display);margin:var(--s-4) 0 var(--s-2)}
+  .guide-sec p{margin-block:var(--s-2)}
+  .guide-sec .chapter p{margin:0;color:var(--muted)}
+  .guide-sec .sec-memo{margin:var(--s-3) 0 0 auto;text-align:right}
+  .guide-sec .pen{max-width:100%;font-size:23px;line-height:1.23}
+  .guide-sec .form th{font-weight:700;color:var(--ink)}
+  .org-head th{width:auto;white-space:normal}
+  .guide-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:3px}
+  .trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:8px;
+    margin:var(--s-4) 0;padding:var(--s-3) var(--s-2);text-align:center;border:1px solid var(--line);
+    background:repeating-linear-gradient(135deg,#b8892e15 0 1px,transparent 1px 8px),#fbf1d9}
+  .trade .route{padding:6px 3px;border:1px solid var(--line);background:var(--route,#f6ebd2);
+    font-size:13px;line-height:1.4;overflow-wrap:break-word;word-break:keep-all}
+  .trade .route b{display:block;font-size:14px}
+  .trade .arrow{display:block;font-weight:700;color:var(--guild);font-size:18px;line-height:1.05}
+  .trade .north{grid-area:1/2;--route:#d3e6f0}
+  .trade .west{grid-area:2/1;--route:#f6d7a8}
+  .trade .east{grid-area:2/3;--route:#e5daf0}
+  .trade .south{grid-area:3/2;--route:#d9eac6}
+  .trade .hub{grid-area:2/2;display:grid;place-items:center;justify-self:center;width:clamp(52px,16vw,74px);aspect-ratio:1;
+    border:1px solid var(--gold);border-radius:50%;background:var(--guild);color:var(--bg);
+    box-shadow:inset 0 0 0 3px var(--guild),inset 0 0 0 4px #e3c883; font:700 17px var(--font-display)}
+  .pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .info-card{position:relative;border:1px solid var(--line);background:#fff8e6ab;padding:var(--s-2) var(--s-3);min-width:0}
+  .info-card h3{margin:0 0 4px;font-size:17px}
+  .info-card p{margin:0;font-size:14px;line-height:1.55}
+  .districts .info-card{padding-top:12px}
+  .districts .info-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--district)}
+  .districts .work{border-color:#52734c;background:linear-gradient(#d9eac66e,#fff8e6bf)}
+  .districts .work strong{color:var(--guild)}
+  .crest-note{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:8px 10px;
+    border-block:1px solid var(--line);background:#fff8e680}
+  .crest-note .crest,.crest-note p{margin:0}
+  .crest-note .crest{width:50px;height:50px}
+  .building{margin:var(--s-4) 0 0;text-align:center}
+  .building .roof{display:grid;align-items:end;justify-items:center;min-height:62px;padding-bottom:7px;
+    clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--crimson);
+    color:var(--bg);font:700 15px var(--font-display)}
+  .storeys{margin:0;padding:0;list-style:none;border-inline:1px solid var(--line)}
+  .storeys li{display:grid;grid-template-columns:2.6em 1fr;align-items:center;gap:var(--s-2);padding:7px 10px;
+    border-bottom:1px solid var(--line);text-align:left;font-size:14px;
+    background:repeating-linear-gradient(90deg,transparent 0 40px,#b89a6720 40px 41px),#efe2c7}
+  .storeys li b{font-weight:700;color:#694c22}
+  .storeys .my-floor{background:#fff4d6;box-shadow:inset 0 0 0 2px var(--crimson)}
+  .my-floor strong{display:block;color:var(--crimson);margin-top:2px}
+  .building figcaption{margin:5px 0 0 auto;width:82%;background:#d9eac6;border:1px solid #8b9b69;color:#32502d;font-size:14px}
+  .uniform{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}
+  .uniform li{text-align:center;font-size:13px;line-height:1.3}
+  .uniform li::before{content:"";display:block;width:29px;aspect-ratio:1;margin:0 auto 5px;border-radius:50%;
+    border:1px solid #a98957;background:linear-gradient(135deg,#ffffff47,transparent 56%,#0004),var(--swatch)}
+  .uniform li:nth-child(3)::before{background:repeating-linear-gradient(110deg,transparent 0 4px,#ffffff35 4px 5px),var(--swatch)}
+  .holiday .info-card{border-top:3px solid var(--brass)}
+  .holiday .info-card + .info-card{border-top-color:var(--crimson)}
+  .holiday strong{display:block;font-size:14px;color:#785323;margin-bottom:4px}
+  .guide-postit{margin:var(--s-7) var(--s-3) 0 auto;max-width:300px}
+</style>
+</head>
+<body data-page="1">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+<main id="top" class="sheet" tabindex="-1">
+  <span data-sigil style="top:20px;opacity:.05"></span>
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 1장</p>
+    <h1 class="doc-title">근무지 안내</h1>
+    <p class="doc-sub">베르나 제국 수도 · 루덴 자치구 · 종달새 길드</p>
+  </header>
+  <div class="rule" aria-hidden="true">✦</div>
+
+  <section class="guide-sec" aria-labelledby="luden">
+    <div class="chapter"><span class="big" aria-hidden="true">1</span><div><h2 id="luden">근무지 루덴</h2><p>베르나 제국 수도에 속한 교역 자치구.</p></div></div>
+    <p>루덴은 수도로 들어온 물건을 모아 거래하고 다시 보내는 곳임. 물건을 직접 만들기보다, 먼 곳에서 온 물건을 상하지 않게 보관하고 살 사람과 다음 수레를 붙여 주는 것이 루덴의 일임.</p>
+    <figure class="trade" aria-label="북쪽 은광, 남쪽 곡창, 바깥 상로의 물자가 루덴을 거쳐 수도 안쪽으로 나감">
+      <div class="route north"><b>북쪽 은광</b>은과 광산 장비<span class="arrow" aria-hidden="true">↓</span></div>
+      <div class="route west"><b>바깥 상로</b>직물 · 마석 · 마도구<span class="arrow" aria-hidden="true">→</span></div>
+      <strong class="hub">루덴</strong>
+      <div class="route south"><span class="arrow" aria-hidden="true">↑</span><b>남쪽 곡창</b>곡물 · 기름 · 약초</div>
+      <div class="route east"><span class="arrow" aria-hidden="true">→</span><b>수도 안쪽</b></div>
+    </figure>
+    <h3>누가 맡나</h3>
+    <table class="form org-head">
+      <thead><tr><th scope="col">일</th><th scope="col">맡는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>루덴의 평시 행정</td><td>종달새 길드장 (성주 권한을 겸함)</td></tr>
+        <tr><td>마력 설비 설치 허가·구역 운영</td><td>길드</td></tr>
+        <tr><td>지맥과 마력 사용료</td><td>황실</td></tr>
+        <tr><td>국가재난 지휘</td><td>황실 (길드장 명령보다 우선)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>길드는 수도에 속하나 황실 직속 기관이 아님.</strong></p>
+    <a class="guide-link" href="appendix.html">부록 보기 →</a>
+    <p class="sec-memo"><span class="pen">길드장님이 성주님이기도 해요. …그렇게 안 보이지만요.</span></p>
+  </section>
+
+  <section class="guide-sec" aria-labelledby="districts">
+    <div class="chapter"><span class="big" aria-hidden="true">2</span><div><h2 id="districts">루덴의 구역</h2><p>성문에서 광장까지 한 걸음씩.</p></div></div>
+    <div class="pair-grid districts">
+      <article class="info-card" style="--district:#F6D7A8"><h3>수레마당</h3><p>바깥 상로와 맞닿은 성문 안. 마구간·여관·짐 검사대·하역장</p></article>
+      <article class="info-card work" style="--district:#D9EAC6"><h3>종달새 광장</h3><p>길드와 게시판, 큰 장터가 만나는 곳. <strong>★ 근무지</strong></p></article>
+      <article class="info-card" style="--district:#D3E6F0"><h3>냉기골</h3><p>상단들이 냉기 창고를 칸으로 빌리는 창고 거리</p></article>
+      <article class="info-card" style="--district:#E5DAF0"><h3>유리골</h3><p>마석을 깎고 마도구를 고치는 공방 거리. 황실 충전소가 가까움</p></article>
+      <article class="info-card" style="--district:#F4D5C9"><h3>우물골</h3><p>공동 우물·빨래터·목욕탕·밥집·셋방이 모인 주거지</p></article>
+      <article class="info-card" style="--district:#E6D6B4"><h3>성문 밖 판잣길</h3><p>성벽 밖, 성문을 따라 늘어선 거처</p></article>
+    </div>
+    <a class="guide-link" href="map.html">출근길 약도 보기 →</a>
+    <p class="sec-memo"><span class="pen">밤에 큰길은 마력등, 골목은 기름등이에요. 늦게 퇴근하는 날엔 등잔 꼭 챙기세요!</span></p>
+  </section>
+
+  <section class="guide-sec" aria-labelledby="guild">
+    <div class="chapter"><span class="big" aria-hidden="true">3</span><div><h2 id="guild">종달새 길드</h2><p>마조를 토벌하고 지맥을 지키려고 생긴 곳.</p></div></div>
+    <h3>이름과 문장</h3>
+    <div class="crest-note"><span data-crest></span><p>종달새는 새벽에 가장 먼저 우는 새임. "마조를 가장 먼저 알리고, 아침 첫 종에 문을 연다"는 뜻으로 붙인 이름임. 직원 배지의 황동 종달새 도안이 곧 길드 문장임.</p></div>
+    <figure class="building" aria-label="종달새 길드 건물 단면">
+      <div class="roof">종달새 길드</div>
+      <ul class="storeys">
+        <li><b>3층</b><span>길드장실</span></li>
+        <li><b>2층</b><span>자료실(장부·지도) · 회의실 · 직원 휴게실</span></li>
+        <li class="my-floor"><b>1층</b><span>창구 4개 · 등급별 의뢰 게시판 · 대기 의자 <strong>★ 당신 자리(3번 창구)</strong></span></li>
+      </ul>
+      <figcaption>뒷마당 · 볕 드는 벤치</figcaption>
+    </figure>
+    <a class="guide-link" href="counter.html">창구 배치와 업무 순서는 Ⅱ 업무 요령 →</a>
+    <h3>직원</h3>
+    <p>접수원 4명 · 서기 1명 · 마석 감정 1명 · 경비 2명 · 심부름 견습 1명</p>
+    <p class="sec-memo"><span class="pen">길드장님은… 3층에 안 계시면 뒷마당 벤치를 보세요.</span></p>
+  </section>
+
+  <section class="guide-sec" aria-labelledby="schedule">
+    <div class="chapter"><span class="big" aria-hidden="true">4</span><div><h2 id="schedule">근무</h2><p>광장 종이 하루를 연다.</p></div></div>
+    <table class="form">
+      <tbody>
+        <tr><th scope="row">시간</th><td>광장 첫 종에 창구를 열고 저녁 종에 닫음</td></tr>
+        <tr><th scope="row">당직</th><td>밤에는 1명이 급한 귀환 보고와 마조만 받음</td></tr>
+        <tr><th scope="row">휴무</th><td>창구는 매일 엶. 직원은 돌아가며 쉼</td></tr>
+        <tr><th scope="row">급여</th><td><strong>정규 월급 은화 36~48닢</strong></td></tr>
+      </tbody>
+    </table>
+    <h3>근무복</h3>
+    <ul class="uniform">
+      <li style="--swatch:#FFF6E2">크림색 블라우스</li>
+      <li style="--swatch:#1F5A44">짙은 녹색 조끼</li>
+      <li style="--swatch:#1F5A44">같은 색 긴 치마 또는 바지</li>
+      <li style="--swatch:#B8892E">종달새 배지</li>
+      <li style="--swatch:#2B211A">검은 팔토시</li>
+    </ul>
+    <p>치마와 바지는 성별과 관계없이 고를 수 있음.</p>
+    <p class="sec-memo"><span class="pen">팔토시 꼭 하세요. 잉크 묻으면 안 지워져요.</span></p>
+  </section>
+
+  <section class="guide-sec" aria-labelledby="holidays">
+    <div class="chapter"><span class="big" aria-hidden="true">5</span><div><h2 id="holidays">큰 날</h2><p>1년에 두 번, 광장이 꽉 차는 날.</p></div></div>
+    <div class="pair-grid holiday">
+      <article class="info-card"><strong>1월 1일</strong><h3>새해</h3><p>한 해를 여는 날</p></article>
+      <article class="info-card"><strong>10월 8일</strong><h3>개국절</h3><p>초대 황제가 여러 도시와 공동 방위 맹약을 맺은 날. 성문에 황실과 종달새 길드의 깃발을 함께 걸고 성 안 시장을 엶</p></article>
+    </div>
+    <a class="guide-link" href="calendar.html">길드 일정표 보기 →</a>
+    <p class="sec-memo"><span class="pen">개국절엔 창구가 제일 바빠요. 그 주엔 휴무 신청 안 받아요 ♪</span></p>
+  </section>
+
+  <p class="postit guide-postit">첫 주는 모르는 게 당연해요.<br>막히면 4번 창구로 오세요. 바로 옆이에요!<span class="by">— 리네</span></p>
+</main>
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+</body>
+</html>

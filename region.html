@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>4. 루덴 바깥 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<link rel="stylesheet" href="css/popup.css?v=20261209e">
+<style>
+  /* 공개용 지역 지도. 근거: 루덴_종달새길드_지역과_던전_설정집.md(공개 칸만), 마물 설정집 2장.
+     던전 이름·규칙·핵·🔒, 잠긴 옛 장터, 지맥 중심부·봉맥, 사룡 출현 이유는 넣지 않음. 던전은 "소문"으로만. */
+  .back{display:inline-block;margin:0 0 var(--s-3);font-size:14px;color:var(--guild);text-decoration:none;font-weight:700}
+  .rmap{margin:0 calc(var(--s-3) * -1)}
+  .rmap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(60,35,10,.25))}
+  .rg{cursor:pointer;outline:none}
+  .rg:hover .area,.rg:focus-visible .area{stroke-width:2.6}
+  .area{stroke-width:1.3;stroke-dasharray:5 3;fill-opacity:.72}
+  .nm{font-family:var(--font-display);font-weight:700;font-size:14px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:#FBF3DE;stroke-width:3px}
+  .ds{font-family:var(--font-text);font-size:9.5px;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:2.5px}
+  .mon{font-family:var(--font-text);font-size:9.5px;fill:#3A2E24;text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:2.6px}
+  .mon.rare{fill:#B3262E;font-weight:700}
+  .road{fill:none;stroke:#C9A86E;stroke-width:5;stroke-linecap:round}
+  .road2{fill:none;stroke:#C9A86E;stroke-width:2.5;stroke-dasharray:4 4}
+  .rum{cursor:pointer}
+  .rum circle{fill:#FFE58A;stroke:#B42A25;stroke-width:1.4}
+  .rum .q{font-family:var(--font-display);font-weight:700;font-size:11px;fill:#B42A25;text-anchor:middle}
+  .star text{font-family:var(--font-text);font-size:10.5px;font-weight:700;fill:var(--pen);text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:3px}
+  .legend{list-style:none;padding:0;margin:var(--s-4) 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body data-page="4">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 4장 별지</p>
+    <h1 class="doc-title">루덴 바깥</h1>
+  </header>
+  <div class="rule">✦</div>
+  <a class="back" href="map.html">← 출근길 약도로</a>
+
+  <div class="rmap">
+    <svg viewBox="0 0 540 700" id="rmap" data-zoom role="img" aria-label="루덴 주변 지역 지도">
+      <defs>
+        <pattern id="snow" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#EEF2F5"/><circle cx="3" cy="3" r="1" fill="#fff"/></pattern>
+        <pattern id="field" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F5E3A8"/><path d="M0 8L8 0" stroke="#E2C772" stroke-width="1"/></pattern>
+        <pattern id="tree" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#BFD6A8"/><path d="M7 2l4 8H3z" fill="#7FA866"/></pattern>
+      </defs>
+      <rect width="540" height="700" rx="4" fill="#FBF3DE"/>
+      <g transform="translate(505 36)"><circle r="17" fill="#FFFDF6" stroke="#C99A3B"/><path d="M0-13L4 0H-4Z" fill="#B3262E"/><path d="M0 13L4 0H-4Z" fill="#C9B88A"/><text y="-20" text-anchor="middle" font-size="9" fill="#6B5A4A">N</text></g>
+      <path class="road" d="M18 352 H520 M266 150 V610"/>
+      <path class="road2" d="M160 352 C150 400 122 420 104 440"/>
+      <path class="road2" d="M266 150 C250 110 232 80 214 56"/>
+      <g id="regions"></g>
+      <g id="rumors"></g>
+    </svg>
+  </div>
+
+  <ul class="legend">
+    <li><span style="color:#B42A25">★</span> 이름난 곳</li>
+    <li><span style="color:#B42A25">?</span> 소문</li>
+    <li>마물 옆 글자 = 평소 의뢰 등급</li>
+    <li style="color:#B3262E">빨간 글씨 = 드물게 나오는 강한 개체</li>
+  </ul>
+</main>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+  <button class="pop-x" type="button" aria-label="닫기">×</button>
+  <div id="pop-body"></div>
+</dialog>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+<script src="js/popup.js?v=20261209e"></script>
+<script src="js/zoom.js?v=20261209e"></script>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const M = { 나방:["🦋","등불나방","E"], 쥐:["🐀","유리쥐","E~D"], 두꺼비:["🐸","돌등두꺼비","D"], 여우:["🦊","안개여우","D~C"],
+    멧돼지:["🐗","바늘멧돼지","C"], 늑대:["🐺","메아리늑대","B"], 곰:["🐻","철갑곰","B~A"], 사슴:["🦌","바위뿔사슴","A"] };
+  const R = [
+    { id:"snow", name:"눈마루", star:"세이라의 수련지", dist:"루덴에서 엿새 · 은광 지나 산길 사흘",
+      shape:"M120 20 Q210 6 330 18 L322 92 Q220 104 128 94 Z", fill:"url(#snow)", stroke:"#8AA4B8", nx:226, ny:48, mx:268, sub:"늦봄까지 눈이 남는 높은 능선", sx:160, sy:80,
+      desc:"기슭에 은퇴한 노검객이 살던 산막이 있다. 세이라 발렌이 검을 배운 곳으로 알려져 있다. 지금은 비어 있다. 겨울엔 길이 막힌다.",
+      mon:["사슴"], rare:["곰"] },
+    { id:"north", name:"잿빛등 은광 지대", dist:"루덴에서 짐수레로 사흘",
+      shape:"M150 108 Q260 98 380 110 L376 236 Q262 250 156 238 Z", fill:"#DDD8D0", stroke:"#8A8378", nx:266, ny:132, sub:"은광 마을 · 제련소 · 가파른 광산길",
+      desc:"산등성이가 잿빛 돌이라 붙은 이름. 갱도 입구의 종으로 교대를 알린다. 낙석과 무너진 옛 갱도를 조심할 것. 은과 광산 장비가 이 길로 내려온다.",
+      job:"광산 장비 운반 호위(C) · 실종 광부 수색(B) · 폐갱도 표지 확인(D)", mon:["사슴"], rare:["곰"] },
+    { id:"forest", name:"들어가지 말 것 숲", dist:"은광과 상로 사이 산기슭",
+      shape:"M24 150 Q90 140 140 160 L146 300 Q86 316 28 300 Z", fill:"url(#tree)", stroke:"#6E9E55", nx:84, ny:174, sub:"지도에 그렇게 적혀 있음",
+      desc:"지도마다 \"들어가지 말 것\"으로 표시된 숲. 바깥 둘레 산기슭에는 짐승과 마물이 산다. 약초꾼은 가장자리까지만 간다.",
+      job:"숲 가장자리 경계목 확인(C)", mon:["늑대","여우"], rare:["곰"] },
+    { id:"ruden", name:"루덴", dist:"수도 서쪽 성문 안 · 근무지",
+      shape:"M206 300 Q266 290 326 300 L326 412 Q266 422 206 412 Z", fill:"#F6D7A8", stroke:"#B3262E", nx:266, ny:322, sub:"종달새 길드",
+      desc:"종달새 길드가 있는 교역 자치구. 성 안에는 약한 마물만 가끔 나온다. 성문 밖 수로에는 돌등두꺼비가 눌러앉기도 한다.",
+      mon:["나방","쥐","두꺼비"], rare:[], link:"map.html" },
+    { id:"capital", name:"수도 안쪽", dist:"루덴에서 동쪽 큰길로 바로",
+      shape:"M340 300 Q432 290 524 300 L524 404 Q432 414 340 404 Z", fill:"#E3E0EF", stroke:"#7A6FA6", nx:432, ny:330, sub:"황궁 · 기사단 본영 · 아카데미",
+      desc:"황궁, 제국 기사단 본영, 왕립 마법 아카데미가 있다. 황실 충전소와 지맥 점검 마법사도 이쪽에서 온다. 성 안이라 마물 의뢰는 거의 없다.",
+      mon:["나방","쥐"], rare:[] },
+    { id:"west", name:"바깥 상로", dist:"하루 거리마다 역참",
+      shape:"M86 322 Q142 314 198 322 L198 470 Q142 478 86 470 Z", fill:"#F1DCC4", stroke:"#B7895B", nx:142, ny:374, sub:"역참 · 여관 · 먼 도시로",
+      desc:"먼 도시들과 이어지는 큰길. 상로 리본 유행이 시작된 길이다. 노상강도와 길을 끊는 마물 무리를 조심할 것.",
+      job:"상단 호위(C~B) · 끊긴 역참 소식 확인(C) · 분실 화물 회수(D)", mon:["늑대","여우","멧돼지"], rare:[] },
+    { id:"pass", name:"그을린 고개", star:"사룡 토벌지", dist:"상로를 따라 서쪽으로 아흐레",
+      shape:"M4 318 L78 310 L80 440 L4 446 Z", fill:"#C9B6A6", stroke:"#5B3A22", nx:42, ny:332, sub:"← 아흐레", sx:42, sy:410,
+      desc:"상로가 큰 산줄기를 넘는 고개. 이지를 잃은 용이 일대를 불태우며 상로를 끊었다. 세이라 발렌이 1등 공신이 된 토벌이 여기서 끝났다. 지금은 길이 다시 열렸고, 길가 바위가 검게 그을려 있다.",
+      mon:["늑대","멧돼지"], rare:[] },
+    { id:"south", name:"너른들 곡창", dist:"루덴에서 이틀",
+      shape:"M120 500 Q270 488 420 500 L414 690 Q268 700 126 690 Z", fill:"url(#field)", stroke:"#C2943A", nx:300, ny:530, sub:"밀밭 · 풍차 방앗간 · 약초밭",
+      desc:"끝이 안 보이는 평야와 낮은 구릉. 곡물·기름·약초가 이 길로 올라온다. 수확철엔 수레가 몇 배로 는다.",
+      job:"곡물 수레 호위(D~C) · 밭 마물 퇴치(D) · 약초 채집 동행(E)", mon:["멧돼지","여우","쥐"], rare:[] },
+  ];
+  // 던전은 이름 없이 리네가 들은 소문으로만 (부록 5절과 같은 문구)
+  const RUM = [
+    { x:322, y:205, r:"north", t:"은광 폐광에서 종소리가 들리면 절대 따라가지 말래요." },
+    { x:66, y:268, r:"forest", t:"이 숲은 해마다 조금씩 넓어진대요." },
+    { x:104, y:446, r:"west", t:"상로 옛길 끝 역참은 밥이 그렇게 맛있대요. …그래서 가면 안 된대요." },
+    { x:196, y:604, r:"south", t:"밀밭에 붉은 끈이 매여 있으면 그 안으론 들어가지 마세요. 배부르게 잠든 채 발견된대요." },
+  ];
+  const el = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); p && p.appendChild(n); return n; };
+  const gR = document.getElementById("regions"), gU = document.getElementById("rumors");
+  const monLine = (k, rare) => `<li class="${rare ? "rare" : ""}">${M[k][0]} ${M[k][1]} <b>${M[k][2]}</b>${rare ? " · 드묾" : ""}</li>`;
+  const open = r => {
+    const rums = RUM.filter(u => u.r === r.id);
+    Popup.open(`<h2 id="pop-t">${r.name}${r.star ? ` <span class="pop-star">★ ${r.star}</span>` : ""}</h2>
+      <p class="pop-dist">${r.dist}</p><p>${r.desc}</p>
+      ${r.job ? `<h3>창구에 오는 일</h3><p>${r.job}</p>` : ""}
+      <h3>사는 마물</h3><ul class="pop-mon">${r.mon.map(k => monLine(k)).join("")}${r.rare.map(k => monLine(k, 1)).join("")}</ul>
+      ${rums.map(u => `<p class="pop-rumor">${u.t}<span>— 리네가 들은 소문</span></p>`).join("")}
+      ${r.link ? `<p><a href="${r.link}">출근길 약도 보기 →</a></p>` : ""}`);
+  };
+  R.forEach(r => {
+    const g = el("g", { class:"rg", tabindex:0, role:"button", "aria-label":r.name }, gR);
+    el("path", { class:"area", d:r.shape, fill:r.fill, stroke:r.stroke }, g);
+    el("text", { class:"nm", x:r.nx, y:r.ny }, g).textContent = r.name;
+    el("text", { class:"ds", x:r.nx, y:r.ny + 13 }, g).textContent = r.sub;
+    [...r.mon.map(k => [k, 0]), ...r.rare.map(k => [k, 1])].forEach(([k, rare], i) => {
+      el("text", { class:"mon" + (rare ? " rare" : ""), x:r.mx || r.nx, y:r.ny + 28 + i * 12 }, g)
+        .textContent = `${M[k][0]} ${M[k][1]} ${M[k][2]}${rare ? " (드묾)" : ""}`;
+    });
+    if (r.star) {
+      const s = el("g", { class:"star" }, g);
+      el("text", { x:r.sx, y:r.sy, style:"font-size:16px" }, s).textContent = "★";
+      el("text", { x:r.sx, y:r.sy + 13 }, s).textContent = r.star;
+    }
+    g.addEventListener("click", () => open(r));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(r); } });
+    r.open = () => open(r);
+  });
+  RUM.forEach(u => {
+    const g = el("g", { class:"rum", tabindex:0, role:"button", "aria-label":"소문" }, gU);
+    el("circle", { cx:u.x, cy:u.y, r:8 }, g);
+    el("text", { class:"q", x:u.x, y:u.y + 4 }, g).textContent = "?";
+    const go = () => R.find(r => r.id === u.r).open();
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  // 약도의 화살표에서 region.html#north 처럼 오면 그 지역 팝업을 바로 연다
+  const hit = R.find(r => "#" + r.id === location.hash);
+  if (hit) hit.open();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>부록 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<style>
+  /* 근거: 화폐와 물가 설정집 1~3장, 공개 세계관 초안 Ⅰ-2·3·4·7·8(공개 가능 범위만). 봉맥·혈족의 저주·지맥 중심부·경계 이탈자는 넣지 않음. */
+  .toc{list-style:none;padding:0;margin:var(--s-4) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .toc a{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border:1px solid var(--line);background:rgba(255,250,236,.6);color:var(--ink);text-decoration:none;font-size:14px}
+  .toc a b{font-family:var(--font-latin);color:var(--brass)}
+  .sec{margin:var(--s-6) 0 0;scroll-margin-top:72px}
+  .sec-memo{margin:var(--s-2) 0 0 auto;text-align:right}
+  .sec-memo .pen{font-size:21px}
+  .txt{font-size:14.5px;line-height:1.75;margin:var(--s-2) 0 0}
+  .txt b{color:var(--guild)}
+  .rules{margin:var(--s-2) 0 0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+  .rules li{margin:0 0 4px}
+  .rules em{font-style:normal;font-weight:700;color:var(--crimson)}
+  /* 주화 */
+  .coins{display:flex;align-items:center;justify-content:center;gap:6px;margin:var(--s-4) 0 var(--s-2);flex-wrap:wrap}
+  .coin{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-weight:700;font-size:14px;line-height:1.1;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.45),0 2px 4px rgba(60,35,10,.3)}
+  .coin small{display:block;font-family:var(--font-latin);font-size:8px;letter-spacing:.06em;font-weight:600;opacity:.75}
+  .c-cu{background:radial-gradient(circle at 35% 30%,#E7A77A,#B0643A);color:#3B1E0E}
+  .c-ag{background:radial-gradient(circle at 35% 30%,#F4F4F0,#B9BCC0);color:#33363A}
+  .c-au{background:radial-gradient(circle at 35% 30%,#FBE6A0,#C99A3B);color:#4A3508}
+  .eqs{font-size:13px;color:var(--muted);text-align:center}
+  .eqs b{color:var(--ink);font-weight:700}
+  .form td.p{white-space:nowrap;text-align:right;font-weight:700;color:var(--guild);width:1%}
+  .form td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  /* 지맥 그림 */
+  .vein{display:block;width:100%;max-width:340px;margin:var(--s-3) auto 0}
+  .vein text{font-family:var(--font-text);font-size:11px;fill:var(--ink)}
+  .terms{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px;margin:var(--s-3) 0 0}
+  .terms dt{font-family:var(--font-display);font-weight:700;color:var(--crimson);white-space:nowrap}
+  .terms dd{margin:0;line-height:1.6}
+  .alarm{margin:var(--s-3) 0 0;border:2px solid var(--stamp);background:rgba(179,38,46,.05);padding:var(--s-3) var(--s-4);position:relative}
+  .alarm h3{margin:0 0 4px;font-family:var(--font-display);font-size:16px;color:var(--stamp)}
+  .rumor{font-family:var(--font-hand);font-size:20px;line-height:1.3}
+  .rumor .rumor-h{display:block;font-size:22px;margin-bottom:4px}
+  .rumor ul{margin:0;padding-left:1em}
+  .rumor li{margin:0 0 6px}
+  .alarm ol{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+</style>
+</head>
+<body data-page="x">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <span data-sigil style="top:20px;opacity:.05"></span>
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 부록</p>
+    <h1 class="doc-title">알아 둘 것</h1>
+    <p class="doc-sub">돈 · 지맥 · 마석 · 마물 · 던전 · 용</p>
+  </header>
+  <div class="rule">✦</div>
+
+  <ul class="toc" aria-label="부록 차례">
+    <li><a href="#a1"><b>1</b>화폐와 물가</a></li>
+    <li><a href="#a2"><b>2</b>지맥과 마력</a></li>
+    <li><a href="#a3"><b>3</b>마석과 마도구</a></li>
+    <li><a href="#a4"><b>4</b>마물과 마조</a></li>
+    <li><a href="#a5"><b>5</b>던전</a></li>
+    <li><a href="#a6"><b>6</b>용</a></li>
+  </ul>
+
+  <!-- 1. 화폐 -->
+  <section class="sec" id="a1" aria-labelledby="h1">
+    <div class="chapter"><span class="big">1</span><div><h2 id="h1">화폐와 물가</h2><p>황실이 찍는 주화를 씀. 루덴은 따로 돈을 찍지 않음.</p></div></div>
+    <div class="coins" aria-label="동화 10닢은 은화 1닢, 은화 20닢은 금화 1닢">
+      <span class="coin c-cu">동화<small>COPPER</small></span><span class="eqs">×10 =</span>
+      <span class="coin c-ag">은화<small>SILVER</small></span><span class="eqs">×20 =</span>
+      <span class="coin c-au">금화<small>GOLD</small></span>
+    </div>
+    <p class="eqs"><b>은화 1닢 = 동화 10닢</b> · <b>금화 1닢 = 은화 20닢</b></p>
+    <table class="form" style="margin-top:var(--s-3)">
+      <tr><td>동화<small>빵, 노점 간식, 기름, 마석 소량 충전</small></td><td>잔돈</td></tr>
+      <tr><td>은화<small>하루 품삯, 숙박, 수리, 길드 보수</small></td><td>생활비</td></tr>
+      <tr><td>금화<small>장비 여러 점, 큰 상단 거래, 마력 설비</small></td><td>큰돈</td></tr>
+    </table>
+    <ul class="rules">
+      <li><em>마석은 돈이 아님.</em> 비싼 상품이며 정해진 환율이 없음.</li>
+      <li>외지 주화는 환전상에서 바꿈.</li>
+    </ul>
+
+    <table class="form" style="margin-top:var(--s-4)" aria-label="장터 물가">
+      <tr><th colspan="2" style="width:auto">평소 장터 물가</th></tr>
+      <tr><td>빵 한 덩이</td><td class="p">동화 1</td></tr>
+      <tr><td>수프와 빵 한 끼</td><td class="p">동화 2~3</td></tr>
+      <tr><td>고기 들어간 한 끼</td><td class="p">동화 4~6</td></tr>
+      <tr><td>서리잔 한 잔</td><td class="p">동화 2~3</td></tr>
+      <tr><td>공동 온수 목욕</td><td class="p">동화 3~4</td></tr>
+      <tr><td>여관 작은 독방 (하룻밤)</td><td class="p">은화 1~2</td></tr>
+      <tr><td>우물골 셋방 (한 달)</td><td class="p">은화 7~10</td></tr>
+      <tr><td>마력 연결된 작은 집 (한 달)<small>마력 사용료 별도</small></td><td class="p">은화 15~24</td></tr>
+      <tr><td>새 작업화</td><td class="p">은화 2~4</td></tr>
+      <tr><td>평범한 새 검</td><td class="p">은화 15~25</td></tr>
+      <tr><td>짐꾼 하루 품삯</td><td class="p">동화 12~16</td></tr>
+      <tr><td><b>접수원 월급</b></td><td class="p">은화 36~48</td></tr>
+    </table>
+    <p class="sec-memo"><span class="pen">서리잔 한 잔이 밥 한 끼 값이에요. 그래도 마셔요 ♪</span></p>
+  </section>
+
+  <!-- 2. 지맥 -->
+  <section class="sec" id="a2" aria-labelledby="h2">
+    <div class="chapter"><span class="big">2</span><div><h2 id="h2">지맥과 마력</h2><p>땅을 흐르는 마력의 통로. 황실이 관리함.</p></div></div>
+    <svg class="vein" viewBox="0 0 340 120" role="img" aria-label="본맥에서 분맥, 분맥에서 세맥으로 갈라지는 그림">
+      <path d="M20 60 C80 60 100 60 140 60" stroke="#B8892E" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M140 60 C180 60 190 28 230 28 M140 60 C180 60 190 92 230 92" stroke="#C99A3B" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M230 28 C260 28 270 12 300 12 M230 28 C260 28 270 40 300 40 M230 92 C260 92 270 80 300 80 M230 92 C260 92 270 106 300 106" stroke="#E0C27A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <text x="40" y="84">본맥</text><text x="170" y="64" style="font-size:10px">분맥</text><text x="306" y="16">세맥</text><text x="306" y="44">세맥</text><text x="306" y="84">세맥</text><text x="306" y="110">세맥</text>
+    </svg>
+    <dl class="terms">
+      <dt>본맥</dt><dd>근원이 되는 큰 줄기</dd>
+      <dt>분맥</dt><dd>도시와 권역으로 갈라진 줄기</dd>
+      <dt>세맥</dt><dd>거리와 건물 가까이 뻗는 옅은 줄기</dd>
+    </dl>
+    <ul class="rules">
+      <li>사람은 흐르는 마력을 몸에 지님(마력회로). 다루는 재능은 사람마다 다름.</li>
+      <li>전사·기사는 마력을 몸에 가둬 몸을 강화하고, 마법사는 마력을 내보내 불·물·바람·땅·빛·어둠으로 바꿈.</li>
+      <li>마력 사용료는 황실이 사용량에 따라 받음. 집에 마력을 끌어 쓰려면 <em>길드의 설비 설치 허가증</em>이 필요함.</li>
+    </ul>
+    <p class="sec-memo"><span class="pen">마력을 집에 들이는 것보다 목욕탕 한 번이 훨씬 싸요</span></p>
+  </section>
+
+  <!-- 3. 마석 -->
+  <section class="sec" id="a3" aria-labelledby="h3">
+    <div class="chapter"><span class="big">3</span><div><h2 id="h3">마석과 마도구</h2><p>마석은 마력을 담아 두는 돌. 스스로 마력을 만들지 않음.</p></div></div>
+    <ul class="rules">
+      <li>빈 마석은 <b>황실 충전소</b>에서 돈을 내고 채움. 마법사는 대개 자기 마력으로 채움.</li>
+      <li>마도구는 마석을 끼워 쓰는 도구. <em>한 가지 효과</em>로만 만들며, 등잔이 화덕이 되지는 않음.</li>
+    </ul>
+    <table class="form" style="margin-top:var(--s-3)">
+      <tr><td>등잔 마석 1회 충전</td><td class="p">동화 3~5</td></tr>
+      <tr><td>등잔용 저등급 마석</td><td class="p">은화 6~10</td></tr>
+      <tr><td>휴대용 마력등 (마석 포함)</td><td class="p">은화 8~14</td></tr>
+      <tr><td>집에 세맥 연결 공사<small>온수·냉기 장치는 별도</small></td><td class="p">금화 3~6~</td></tr>
+      <tr><td>조명 위주 집 사용료 (한 달)</td><td class="p">은화 2~4</td></tr>
+    </table>
+    <p class="sec-memo"><span class="pen">가게 등이 꺼지면 대개 마석이 다 된 거예요</span></p>
+  </section>
+
+  <!-- 4. 마물과 마조 -->
+  <section class="sec" id="a4" aria-labelledby="h4">
+    <div class="chapter"><span class="big">4</span><div><h2 id="h4">마물과 마조</h2><p>평시 토벌은 길드가 접수함.</p></div></div>
+    <dl class="terms">
+      <dt>마물</dt><dd>마력을 지나치게 흡수해 변이한 생물. 약한 개체부터 혼자서 S급 위험을 내는 개체까지 있음.</dd>
+      <dt>범람</dt><dd>지맥 마력이 넘쳐 흐르는 일. 정해진 주기가 없음.</dd>
+      <dt>마조</dt><dd>범람으로 광폭해진 마물 떼가 몰려드는 공세.</dd>
+    </dl>
+    <div class="alarm" role="note">
+      <h3>마조가 오면</h3>
+      <ol>
+        <li>성문을 닫음. <b>마조가 끝날 때까지 다시 열지 않음.</b> 성 밖 주민도 모험가도 예외 없음.</li>
+        <li>고랭크 모험가는 원칙적으로 소집됨.</li>
+        <li>국가재난이므로 <b>황실 명령이 길드장 명령보다 우선</b>함.</li>
+        <li>밤에는 당직 1명이 마조를 받음.</li>
+      </ol>
+    </div>
+    <p class="sec-memo"><span class="pen">종소리가 평소랑 다르면 일단 창구 정리부터요</span></p>
+  </section>
+
+  <!-- 5. 던전 -->
+  <section class="sec" id="a5" aria-labelledby="h5">
+    <div class="chapter"><span class="big">5</span><div><h2 id="h5">던전</h2><p>지맥이 떠나간 땅에 남은 의지가 마력을 모으려 모습을 바꾼 곳.</p></div></div>
+    <ul class="rules">
+      <li>그 땅 위에 있었던 것들의 <em>기억</em>으로 모습을 만듦. 숲 전체가 사람을 삼키기도 하고, 말이 통하는 옛 도시가 되기도 함.</li>
+      <li>핵인 <b>던전 마석</b>을 봉인해 가져오거나 부수면 던전은 사라짐. 봉인한 던전 마석은 특별한 무기의 재료가 됨.</li>
+    </ul>
+    <div class="postit rumor" style="margin:var(--s-5) var(--s-2) 0 auto;max-width:320px">
+      <b class="rumor-h">상단 손님들한테 들은 소문</b>
+      <ul>
+        <li>너른들 곡창 밀밭에 붉은 끈이 매여 있으면 그 안으론 들어가지 마세요. 배부르게 잠든 채 발견된대요.</li>
+        <li>잿빛등 은광 폐광에서 종소리가 들리면 절대 따라가지 말래요.</li>
+        <li>상로 옛길 끝 역참은 밥이 그렇게 맛있대요. …그래서 가면 안 된대요.</li>
+        <li>산기슭에 "들어가지 말 것" 숲이 있는데, 해마다 조금씩 넓어진대요.</li>
+      </ul>
+      <span class="by">진짜인지는 몰라요 ♪ — 리네</span>
+    </div>
+  </section>
+
+  <!-- 6. 용 -->
+  <section class="sec" id="a6" aria-labelledby="h6">
+    <div class="chapter"><span class="big">6</span><div><h2 id="h6">용 — 세간에 전하는 이야기</h2><p>지성을 지닌 존재. 이지를 지킨 용은 깊은 곳에 삶.</p></div></div>
+    <dl class="terms">
+      <dt>실지룡</dt><dd>이지를 잃고 난동을 부리는 용. 토벌 대상. 피해 지역에서는 <b>재앙룡</b>이라 부름.</dd>
+      <dt>신화</dt><dd>옛날 신화 속 존재들이 지맥을 두고 싸워, 하나였던 지맥이 여러 갈래로 쪼개졌다고 전함. 사실인지는 아무도 모름.</dd>
+    </dl>
+    <p class="sec-memo"><span class="pen">판화 가게 용 그림은 실제보다 세 배는 커요</span></p>
+  </section>
+</main>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+</body>
+</html>

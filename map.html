@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>4. 출근길 약도 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<link rel="stylesheet" href="css/popup.css?v=20261209e">
+<style>
+  /* 약도: 리네가 손으로 그린 지도. 근거: 도시 설정집 2장(구역), 7장(거처 공개 칸). 지맥 중심부·지하 연결로는 그리지 않음. */
+  .mapbox{margin:0 calc(var(--s-3) * -1);position:relative}
+  .mapbox svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(60,35,10,.25))}
+  .m-paper{fill:#FBF3DE}
+  .m-out{fill:#E6D6B4}
+  .m-wall{fill:#8A7356}
+  .m-road{fill:none;stroke:#E9D7AE;stroke-linecap:round;stroke-linejoin:round}
+  .m-road-edge{fill:none;stroke:#BFA472;stroke-linecap:round;stroke-linejoin:round}
+  .d{stroke-width:1.4;stroke-dasharray:5 3}
+  .d-cold{fill:#D3E6F0;stroke:#6F9DBA}
+  .d-glass{fill:#E5DAF0;stroke:#8E78B5}
+  .d-cart{fill:#F6D7A8;stroke:#C2904E}
+  .d-plaza{fill:#D9EAC6;stroke:#6E9E55}
+  .d-well{fill:#F4D5C9;stroke:#C2846F}
+  .d-name{font-family:var(--font-display);font-weight:700;font-size:15px;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:3px;stroke-linejoin:round}
+  .d-sub{font-family:var(--font-text);font-size:9.5px;fill:var(--muted);text-anchor:middle}
+  .p-name{font-family:var(--font-text);font-size:9.5px;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:2.5px;stroke-linejoin:round}
+  .p-ico{stroke:#5B3A22;stroke-width:1;fill:#FFF8E6}
+  .m-hand{font-family:var(--font-hand);font-size:17px;fill:var(--pen)}
+  .m-latin{font-family:var(--font-latin);font-size:9px;fill:var(--muted);letter-spacing:.08em}
+  .go rect{fill:var(--pen);opacity:.92}
+  .go text{font-family:var(--font-text);font-size:10px;font-weight:700;fill:#FFF8E6}
+  .go:hover rect,.go:focus-visible rect{opacity:1;stroke:#5B3A22;stroke-width:1.5}
+  .route{fill:none;stroke:var(--pen);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}
+  .lamp-m{fill:#FFFDF2;stroke:#C9B88A;stroke-width:.6}
+  .lamp-o{fill:#E3A92F}
+  .guild rect{fill:var(--guild);stroke:#C99A3B;stroke-width:1.5}
+  .guild text{font-family:var(--font-display);font-weight:700;font-size:12px;fill:#FBF3DE;text-anchor:middle}
+  /* 핀 */
+  .pin{cursor:pointer;outline:none}
+  .pin .ring{fill:#FFFDF6;stroke:var(--c);stroke-width:2.5}
+  .pin .tail{fill:var(--c)}
+  .pin .lbl{font-family:var(--font-text);font-size:10px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#FBF3DE;stroke-width:3px}
+  .pin.me .ring{stroke-dasharray:3 2;fill:#FFF8E6}
+  .pin.me .num{font-family:var(--font-display);font-weight:700;font-size:13px;fill:var(--pen);text-anchor:middle}
+  .pin:hover .ring,.pin:focus-visible .ring,.pin.on .ring{stroke-width:4}
+  .pin.on .lbl{fill:var(--pen)}
+  /* 설명 칸 */
+  .legend{list-style:none;padding:0;margin:var(--s-5) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:var(--muted)}
+  .legend li{display:flex;align-items:center;gap:6px}
+  .legend svg{flex:none}
+</style>
+</head>
+<body data-page="4">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 4장</p>
+    <h1 class="doc-title">출근길 약도</h1>
+  </header>
+  <div class="rule">✦</div>
+
+  <div class="mapbox">
+    <svg viewBox="0 0 400 640" role="img" aria-labelledby="map-t" id="map" data-zoom>
+      <title id="map-t">루덴 약도: 서쪽 성문, 수레마당, 종달새 광장, 냉기골, 유리골, 우물골과 주요 고객의 거처</title>
+      <defs>
+        <pattern id="stone" width="8" height="12" patternUnits="userSpaceOnUse">
+          <rect width="8" height="12" fill="#8A7356"/><path d="M0 6H8M4 0V6M0 12V6" stroke="#6E5A42" stroke-width=".8"/>
+        </pattern>
+      </defs>
+      <rect class="m-paper" x="0" y="0" width="400" height="640" rx="4"/>
+
+      <!-- 성 밖 · 성벽 · 성문 -->
+      <rect class="m-out" x="0" y="0" width="38" height="640"/>
+      <rect x="38" y="0" width="9" height="318" fill="url(#stone)"/>
+      <rect x="38" y="352" width="9" height="288" fill="url(#stone)"/>
+      <path d="M36 318h13M36 352h13" stroke="#5B3A22" stroke-width="2"/>
+      <text class="d-sub" x="19" y="40" style="writing-mode:vertical-rl;font-size:11px;letter-spacing:4px">성 밖</text>
+      <a href="region.html#north" class="go" aria-label="북쪽 은광 지대 보기"><rect x="4" y="96" width="30" height="96" rx="15"/><text x="19" y="108" style="writing-mode:vertical-rl">↑ 북쪽 은광</text></a>
+      <a href="region.html#south" class="go" aria-label="남쪽 곡창 보기"><rect x="4" y="500" width="30" height="96" rx="15"/><text x="19" y="512" style="writing-mode:vertical-rl">남쪽 곡창 ↓</text></a>
+      <g fill="#C9B48C" stroke="#8A7356" stroke-width=".6">
+        <rect x="6" y="268" width="11" height="8"/><rect x="21" y="262" width="12" height="9"/><rect x="8" y="368" width="12" height="8"/><rect x="22" y="378" width="10" height="9"/><rect x="6" y="392" width="9" height="7"/>
+      </g>
+      <text class="d-sub" x="19" y="420" style="writing-mode:vertical-rl;font-size:9px">판잣길</text>
+
+      <!-- 길 -->
+      <g>
+        <path class="m-road-edge" stroke-width="13" d="M0 335H400 M230 335V620 M230 335L215 170 M230 335L320 170 M110 335V250 M100 335V430 M230 520H380"/>
+        <path class="m-road" stroke-width="10" d="M0 335H400 M230 335V620 M230 335L215 170 M230 335L320 170"/>
+        <path class="m-road" stroke-width="6" d="M110 335V250 M100 335V430 M230 520H380"/>
+      </g>
+      <a href="region.html#west" class="go" aria-label="서쪽 바깥 상로 보기"><rect x="2" y="294" width="34" height="20" rx="10"/><text x="19" y="308" text-anchor="middle">← 상로</text></a>
+
+      <!-- 구역 -->
+      <path class="d d-cold" d="M70 88 Q150 78 232 90 L236 212 Q160 222 74 214 Z"/>
+      <text class="d-name" x="152" y="112">냉기골</text>
+      <text class="d-sub" x="152" y="126">상단이 칸으로 빌리는 냉기 창고 거리</text>
+      <g class="p-ico"><rect x="92" y="140" width="34" height="20"/><rect x="132" y="140" width="34" height="20"/><rect x="172" y="140" width="34" height="20"/><rect x="104" y="168" width="102" height="22"/></g>
+      <text class="p-name" x="155" y="183">공동 냉기 창고</text>
+
+      <path class="d d-glass" d="M252 86 Q330 80 392 90 L390 250 Q320 256 256 246 Z"/>
+      <text class="d-name" x="322" y="110">유리골</text>
+      <text class="d-sub" x="322" y="124">마석·유리 덮개·마도구 공방 거리</text>
+      <g class="p-ico"><rect x="266" y="138" width="20" height="16"/><rect x="290" y="138" width="20" height="16"/><rect x="266" y="160" width="20" height="16"/></g>
+      <rect x="334" y="136" width="44" height="30" fill="#FFF8E6" stroke="#8E78B5" stroke-width="1.2"/><circle cx="356" cy="151" r="6" fill="#8FC7E8" stroke="#3E7393"/>
+      <text class="p-name" x="356" y="178">황실 충전소</text>
+
+      <path class="d d-cart" d="M52 232 Q100 226 158 236 L160 440 Q104 446 54 438 Z"/>
+      <text class="d-name" x="105" y="254">수레마당</text>
+      <text class="d-sub" x="105" y="267">성문 안 수레 마당</text>
+      <g class="p-ico"><path d="M62 288h30v18H62z M60 288l17-9 17 9"/><rect x="104" y="286" width="26" height="18"/></g>
+      <text class="p-name" x="77" y="317">마구간</text>
+      <text class="p-name" x="117" y="316">찻집</text>
+      <g class="p-ico"><rect x="62" y="372" width="36" height="22"/><rect x="118" y="380" width="30" height="16"/></g>
+      <text class="p-name" x="80" y="405">여관 거리</text>
+      <text class="p-name" x="133" y="407">짐 검사대</text>
+
+      <circle class="d d-plaza" cx="230" cy="335" r="74"/>
+      <text class="d-name" x="230" y="400">종달새 광장</text>
+      <g class="guild"><rect x="196" y="280" width="68" height="34" rx="2"/><text x="230" y="296">종달새 길드</text><text x="230" y="309" style="font-size:9px;font-weight:400">근무지 ★ 3번 창구</text></g>
+      <g class="p-ico"><path d="M196 350h12v10h-12z M212 350h12v10h-12z M228 350h12v10h-12z M244 350h12v10h-12z"/></g>
+      <path d="M196 350l6-5 6 5 M212 350l6-5 6 5 M228 350l6-5 6 5 M244 350l6-5 6 5" stroke="#B42A25" stroke-width="1.2" fill="none"/>
+      <text class="p-name" x="244" y="373">큰 장터</text>
+      <circle cx="180" cy="326" r="5" fill="#C99A3B" stroke="#5B3A22"/><text class="p-name" x="180" y="344">광장 종</text>
+
+      <path class="d d-well" d="M122 448 Q250 438 392 450 L390 620 Q250 630 124 622 Z"/>
+      <text class="d-name" x="310" y="470">우물골</text>
+      <text class="d-sub" x="310" y="483">장터 뒷길 주거지 · 셋방과 밥집</text>
+      <circle cx="160" cy="498" r="8" fill="#9FCBE0" stroke="#3E7393" stroke-width="1.2"/>
+      <text class="p-name" x="160" y="518">공동 우물</text>
+      <g class="p-ico"><rect x="262" y="500" width="30" height="16"/></g>
+      <text class="p-name" x="277" y="530">목욕탕</text>
+      <g class="p-ico"><path d="M318 560h40v24h-40z M314 560l24-14 24 14"/></g>
+      <text class="p-name" x="338" y="596">고아원</text>
+
+      <!-- 등: 큰길 흰 마력등, 골목 기름등 -->
+      <g class="lamp-m"><circle cx="66" cy="326" r="2.4"/><circle cx="130" cy="326" r="2.4"/><circle cx="172" cy="344" r="2.4"/><circle cx="310" cy="326" r="2.4"/><circle cx="364" cy="344" r="2.4"/><circle cx="239" cy="430" r="2.4"/><circle cx="221" cy="470" r="2.4"/></g>
+      <g class="lamp-o"><circle cx="252" cy="512" r="2"/><circle cx="300" cy="528" r="2"/><circle cx="356" cy="512" r="2"/><circle cx="238" cy="580" r="2"/><circle cx="92" cy="420" r="2"/></g>
+
+      <!-- 출근길 (당신의 집 후보 → 길드) -->
+      <path class="route" d="M188 566 C204 540 222 500 222 440 L222 318"/>
+      <path class="route" d="M312 296 L266 298"/>
+
+      <!-- 황궁 쪽 -->
+      <a href="region.html#capital" class="go" aria-label="동쪽 수도 안쪽 보기"><rect x="330" y="302" width="68" height="20" rx="10"/><text x="364" y="316" text-anchor="middle">수도 안쪽 →</text></a>
+
+      <!-- 표제 · 방위 -->
+      <rect x="64" y="12" width="250" height="56" rx="3" fill="#FFFDF6" stroke="#C99A3B" stroke-width="1.2"/>
+      <text class="d-name" x="189" y="38" style="font-size:18px">루덴 출근길 약도</text>
+      <text class="m-latin" x="189" y="56" text-anchor="middle">LVDEN · DRAWN BY R. BENNETT</text>
+      <g transform="translate(356 40)"><circle r="19" fill="#FFFDF6" stroke="#C99A3B"/><path d="M0-15L5 0H-5Z" fill="#B3262E"/><path d="M0 15L5 0H-5Z" fill="#C9B88A"/><text class="m-latin" y="-21" text-anchor="middle" style="font-size:8px">N</text></g>
+
+      <!-- 리네 메모 (2개) -->
+      <text class="m-hand" x="54" y="468" transform="rotate(-4 54 468)">↑ 길드장님은 대개</text>
+      <text class="m-hand" x="62" y="486" transform="rotate(-4 62 486)">찻집에 계세요</text>
+      <text class="m-hand" x="54" y="632" style="font-size:16px">출근은 ②가 가깝고, ①이 싸요 ♪</text>
+
+      <g id="pins"></g>
+    </svg>
+  </div>
+
+
+  <ul class="legend" aria-label="약도 표기">
+    <li><svg width="22" height="16"><rect x="2" y="2" width="18" height="12" fill="#1F5A44" stroke="#C99A3B"/></svg>근무지 (종달새 길드)</li>
+    <li><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#FFFDF6" stroke="#9E1B24" stroke-width="2.5"/></svg>주요 고객 거처</li>
+    <li><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#FFF8E6" stroke="#B42A25" stroke-width="2" stroke-dasharray="3 2"/></svg>당신의 집 후보</li>
+    <li><svg width="22" height="10"><path d="M1 5H21" stroke="#B42A25" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>출근길</li>
+    <li><svg width="22" height="10"><circle cx="11" cy="5" r="3" fill="#FFFDF2" stroke="#C9B88A"/></svg>마력등 (큰길)</li>
+    <li><svg width="22" height="10"><circle cx="11" cy="5" r="2.5" fill="#E3A92F"/></svg>기름등 (골목)</li>
+  </ul>
+</main>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+  <button class="pop-x" type="button" aria-label="닫기">×</button>
+  <div id="pop-body"></div>
+</dialog>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+<script src="js/popup.js?v=20261209e"></script>
+<script src="js/zoom.js?v=20261209e"></script>
+<script>
+// 핀: 도시 설정집 7장 "공개" 칸만 씀(🔒 내용 금지).
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const PINS = [
+    { id: "garret", x: 146, y: 290, c: "#B8892E", where: "수레마당 · 서기 집안의 옛집",
+      desc: "길드장이 된 뒤에도 큰 저택으로 옮기지 않았다. 단골 찻집이 집에서 몇 걸음." },
+    { id: "seira", x: 80, y: 362, c: "#4A5A6E", where: "수레마당 · 성문 앞 여관 꼭대기 방",
+      desc: "몇 년째 장기 투숙. 짐은 검 손질 도구와 옷 몇 벌뿐. 마조가 오면 성문에 가장 먼저 닿는 자리." },
+    { id: "rine", x: 188, y: 232, c: "#1F5A44", where: "냉기골 입구 · 상가 위층 본가",
+      desc: "아래층은 집안 가게. 창가 등잔의 색유리 덮개가 계절마다 바뀐다." },
+    { id: "kael", x: 300, y: 214, c: "#9E1B24", where: "유리골 · 공방 위 2층 셋집",
+      desc: "마력 설비가 연결된 비싼 셋집. 아래층 공방에 마석 충전과 지팡이 손질을 맡긴다." },
+    { id: "noah", x: 372, y: 560, c: "#6E7A3A", where: "우물골 · 고아원 옆 셋방",
+      desc: "자란 고아원과 같은 골목의 싼 셋방. 큰 키 때문에 문틀에 이마를 자주 찧는다." },
+    { id: "leon", x: 372, y: 368, c: "#2E4A7A", where: "루덴 밖 · 황궁 쪽 기사단 숙소",
+      desc: "숙소 뒤 작은 텃밭에서 허브를 기른다. 루덴에 오면 수레마당 마구간에 말을 맡긴다." },
+    { id: "me1", me: "①", x: 180, y: 574, c: "#B42A25", name: "당신의 집 ①", where: "우물골 셋방",
+      desc: "월세가 싸고 이웃이 가깝다. 물은 공동 우물, 목욕은 장날 목욕탕." },
+    { id: "me2", me: "②", x: 322, y: 290, c: "#B42A25", name: "당신의 집 ②", where: "종달새 광장 근처 셋집",
+      desc: "길드까지 몇 걸음. 대신 월세가 비싸다." },
+  ];
+  const people = (window.RUDEN && RUDEN.people) || [];
+  const g = document.getElementById("pins");
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+
+  PINS.forEach(p => {
+    const person = people.find(x => x.id === p.id);
+    p.name = p.name || (person ? person.name : p.id);
+    const short = p.me ? p.me : p.name.split(" ")[0];
+    const pin = el("g", { class: "pin" + (p.me ? " me" : ""), tabindex: "0", role: "button", "aria-label": `${p.name}: ${p.where}`, style: `--c:${p.c}`, transform: `translate(${p.x} ${p.y})` }, g);
+    el("path", { class: "tail", d: "M-5 10 L0 19 L5 10 Z" }, pin);
+    el("circle", { class: "ring", r: 13 }, pin);
+    if (p.me) {
+      const t = el("text", { class: "num", y: 5 }, pin); t.textContent = p.me;
+    } else {
+      const cp = el("clipPath", { id: "cp-" + p.id }, pin); el("circle", { r: 11 }, cp);
+      el("image", { href: `img/${p.id}-360.webp`, x: -11, y: -14, width: 22, height: 30, preserveAspectRatio: "xMidYMin slice", "clip-path": `url(#cp-${p.id})` }, pin);
+    }
+    const lbl = el("text", { class: "lbl", y: 30 }, pin); lbl.textContent = p.me ? "당신의 집" : short;
+    const show = () => {
+      g.querySelectorAll(".pin.on").forEach(n => n.classList.remove("on"));
+      pin.classList.add("on");
+      Popup.open(`<div class="pop-head">${p.me ? `<span class="me-ico">${p.me}</span>` : `<img src="img/${p.id}-360.webp" alt="" width="60" height="60">`}` +
+        `<div><h2 id="pop-t">${p.name}</h2><p class="pop-dist">${p.where}</p></div></div><p>${p.desc}</p>`);
+    };
+    pin.addEventListener("click", show);
+    pin.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
+    p.show = show;
+  });
+})();
+</script>
+</body>
+</html>

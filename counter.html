@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>2. 업무 요령 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<style>
+  /* 근거: 세계관 설정집 7장(창구·승급·보수·재분류), 도시 설정집 8장(창구·근무), 의뢰 생성 규칙 1장 */
+  .sec{margin:var(--s-6) 0 0}
+  .sec-memo{margin:var(--s-2) 0 0 auto;text-align:right}
+  .sec-memo .pen{font-size:21px}
+  .desks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:var(--s-3) 0 0}
+  .desk{border:1px solid var(--line);background:rgba(255,250,236,.6);text-align:center;padding:8px 2px 10px;border-radius:4px 4px 0 0;position:relative}
+  .desk b{display:block;font-family:var(--font-latin);font-size:20px;color:var(--brass);line-height:1.1}
+  .desk span{display:block;font-size:12.5px;line-height:1.35;margin-top:2px}
+  .desk small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+  .desk--me{background:#FFF4D6;box-shadow:0 0 0 2px var(--crimson)}
+  .desk--me::after{content:"당신 자리";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--crimson);color:var(--bg);font-size:11px;padding:1px 7px;white-space:nowrap}
+  .flow{list-style:none;padding:0;margin:var(--s-3) 0 0;counter-reset:f}
+  .flow li{position:relative;padding:var(--s-2) 0 var(--s-3) 46px;counter-increment:f}
+  .flow li::before{content:counter(f);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--font-latin);font-weight:600;color:var(--bg);background:var(--guild)}
+  .flow li:not(:last-child)::after{content:"";position:absolute;left:15px;top:42px;bottom:-4px;border-left:2px dotted var(--line)}
+  .flow li.rine::before{background:var(--sky)}
+  .flow b{font-family:var(--font-display);font-size:17px}
+  .flow .where{font-size:12px;color:var(--muted);margin-left:4px}
+  .flow p{margin:2px 0 0;font-size:14.5px;line-height:1.6}
+  .grade{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-family:var(--font-latin);font-weight:600;font-size:15px;color:#fff}
+  .gF{background:#9AA08A}.gE{background:#6E9E55}.gD{background:#3E7393}.gC{background:#7A5BA6}.gB{background:#C2843A}.gA{background:#B3262E}.gS{background:linear-gradient(135deg,#C99A3B,#F3D27A,#B8892E);color:#3A2A08}
+  .form td.g{width:42px;text-align:center;vertical-align:middle;padding:6px 4px}
+  .form td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .form tr.boss td{background:rgba(179,38,46,.06)}
+  .rank{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:var(--s-3) 0 var(--s-2)}
+  .rank .arr{color:var(--muted);font-size:12px}
+  .rank-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+  .rank-who div{border:1px solid var(--line);padding:8px 10px;background:rgba(255,250,236,.6)}
+  .rank-who b{display:block;font-family:var(--font-display);font-size:15px;margin-bottom:2px}
+  .rules{margin:var(--s-3) 0 0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+  .rules li{margin:0 0 4px}
+  .rules em{font-style:normal;font-weight:700;color:var(--crimson)}
+</style>
+</head>
+<body data-page="2">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <span data-sigil style="top:20px;opacity:.05"></span>
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 2장</p>
+    <h1 class="doc-title">업무 요령</h1>
+    <p class="doc-sub">3번 창구 · 모험가 의뢰 상담과 배정</p>
+  </header>
+  <div class="rule">✦</div>
+
+  <!-- 1. 창구 -->
+  <section class="sec" aria-labelledby="s1">
+    <div class="chapter"><span class="big">1</span><div><h2 id="s1">창구 배치</h2><p>첫 종에 열고 저녁 종에 닫는다. 밤에는 당직 1명.</p></div></div>
+    <div class="desks">
+      <div class="desk"><b>1</b><span>신규 등록<br>승급</span><small>고참</small></div>
+      <div class="desk"><b>2</b><span>의뢰주<br>접수</span><small>접수원</small></div>
+      <div class="desk desk--me"><b>3</b><span>의뢰 상담<br>배정</span><small>당신</small></div>
+      <div class="desk"><b>4</b><span>귀환 보고<br>정산</span><small>리네</small></div>
+    </div>
+    <p class="sec-memo"><span class="pen">모르는 건 옆 창구로! 바로 옆이에요 ♪</span></p>
+  </section>
+
+  <!-- 2. 하루 흐름 -->
+  <section class="sec" aria-labelledby="s2">
+    <div class="chapter"><span class="big">2</span><div><h2 id="s2">의뢰 한 건의 흐름</h2><p>작고 사소한 일도 정식 접수하면 길드가 받는다.</p></div></div>
+    <ol class="flow">
+      <li><b>상담</b><span class="where">3번</span><p>찾아온 모험가의 등급·파티·사정을 듣고, 맞는 의뢰를 찾는다.</p></li>
+      <li><b>등급 분류</b><span class="where">3번</span><p>보수가 아니라 <b>실제 위험</b>으로 매긴다. 새 위험이 드러나면 다시 매긴다.</p></li>
+      <li><b>추천 · 배정</b><span class="where">3번</span><p>의뢰인·장소·목표·기한·위험·보수를 짚어 준 뒤 배정한다.</p></li>
+      <li class="rine"><b>귀환 보고</b><span class="where">4번</span><p>돌아온 모험가의 보고를 받는다. 기한을 1~2일 넘기면 수색 의뢰를 낸다.</p></li>
+      <li class="rine"><b>정산</b><span class="where">4번</span><p>의뢰비는 의뢰주가 낸다. 보수는 <b>파티장</b>에게 한 번에 건넨다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 3. 의뢰 등급표 -->
+  <section class="sec" aria-labelledby="s3">
+    <div class="chapter"><span class="big">3</span><div><h2 id="s3">의뢰 등급표</h2><p>비싼 짐이라도 안전한 큰길 배달이면 F급.</p></div></div>
+    <table class="form">
+      <tr><td class="g"><span class="grade gF">F</span></td><td>단순 생활 일감<small>성 안 배달, 장터 분실물, 게시물 교체</small></td></tr>
+      <tr><td class="g"><span class="grade gE">E</span></td><td>위험이 거의 없는 현장 일<small>인수 확인, 장부와 재고 대조, 증언 모으기</small></td></tr>
+      <tr><td class="g"><span class="grade gD">D</span></td><td>가벼운 위험, 물러날 수 있음<small>성문 근처 동행, 약한 단독 마물 퇴치</small></td></tr>
+      <tr><td class="g"><span class="grade gC">C</span></td><td>알려진 위험에 대응<small>성 밖 단거리 호위, 피해를 내는 마물 토벌</small></td></tr>
+      <tr><td class="g"><span class="grade gB">B</span></td><td>큰 부상·고립의 위험<small>위험 구역 구조, 던전 입구 정찰, 지맥 점검 엄호</small></td></tr>
+      <tr class="boss"><td class="g"><span class="grade gA">A</span></td><td>여러 파티가 필요한 작전<small>게시판에 붙이지 않음 · 길드장에게 보고</small></td></tr>
+      <tr class="boss"><td class="g"><span class="grade gS">S</span></td><td>도시나 지맥 전체를 위협하는 사건<small>게시판에 붙이지 않음 · 길드장에게 보고</small></td></tr>
+    </table>
+    <p class="sec-memo"><span class="pen">B급까지는 우리가 정해요. 그 위는 길드장님께!</span></p>
+  </section>
+
+  <!-- 4. 모험가 등급 -->
+  <section class="sec" aria-labelledby="s4">
+    <div class="chapter"><span class="big">4</span><div><h2 id="s4">모험가 등급과 승급</h2><p>누구든 F급으로 등록하고, 실적으로 오른다.</p></div></div>
+    <div class="rank" aria-label="F에서 S까지">
+      <span class="grade gF">F</span><span class="arr">›</span><span class="grade gE">E</span><span class="arr">›</span><span class="grade gD">D</span><span class="arr">›</span>
+      <span class="grade gC">C</span><span class="arr">›</span><span class="grade gB">B</span><span class="arr">›</span><span class="grade gA">A</span><span class="arr">›</span><span class="grade gS">S</span>
+    </div>
+    <div class="rank-who">
+      <div><b>F → C급</b>접수원이 실적을 보고 판단</div>
+      <div><b>B · A · S급</b>길드장 심사</div>
+    </div>
+    <ul class="rules">
+      <li>파티는 등록할 때 <em>한 단계 차이</em>까지 함께 꾸릴 수 있다.</li>
+      <li>파티 등급은 보통 평균으로 본다. 다만 접수원 재량으로 C급 파티에 B급 의뢰를 줄 수 있다.</li>
+      <li>교육 이력이나 자기 주장만으로 높은 등급을 주지 않는다.</li>
+    </ul>
+  </section>
+
+  <div class="postit" style="margin:var(--s-7) var(--s-3) 0 auto;max-width:300px">
+    모르는 의뢰가 오면 혼자 정하지 말고 일단 보류해도 돼요. 위험한데 맞는 사람이 없으면 보류가 정답이에요.
+    <span class="by">— 리네</span>
+  </div>
+</main>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+</body>
+</html>

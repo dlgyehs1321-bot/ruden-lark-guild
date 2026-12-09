@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>길드 일정표 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<link rel="stylesheet" href="css/popup.css?v=20261209e">
+<style>
+  /* 길드 일정표(달력). 근거: 제타 설정집 2권 26~30(해마다 도는 행사·생일·점검·의뢰 경향 + 첫해 사건 의뢰 ⚑).
+     넣지 않음: 이야기 단계 이름, 🔒 내용, 세이라 휴가 행선지, 이듬해 이후 흐름.
+     요일은 첫 근무일 3월 2일 = 월요일이 되게 맞춘 달력(3~12월 = 첫해, 1~2월 = 다음 해). 연도는 표시하지 않음. */
+  .cal-lead{margin:0 0 var(--s-3);color:var(--muted);font-size:14px}
+  .story-note{margin:0 0 var(--s-4);padding:8px 12px;border-left:4px solid #C2410C;background:#FFF1E6;font-size:13.5px;line-height:1.55}
+  .spring{--c:#8CC46B;--c2:#3F7F22;--c3:#F1F8EA}
+  .summer{--c:#4FA8D8;--c2:#1F6890;--c3:#EAF5FB}
+  .autumn{--c:#E59A3C;--c2:#9A560E;--c3:#FDF2E4}
+  .winter{--c:#8FA3C4;--c2:#43577A;--c3:#EEF2F8}
+  .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 var(--s-3)}
+  .chip{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:6px 0;border-radius:6px;font-size:13px;font-weight:700;
+        background:var(--c3);color:var(--c2);border:1px solid var(--c)}
+  .chip[aria-current="true"]{background:var(--c);color:#fff}
+  .chip:focus-visible,.nav-btn:focus-visible,.day.has:focus-visible,.row-btn:focus-visible{outline:2px solid var(--guild);outline-offset:2px}
+  .cal{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#FFFCF2;box-shadow:0 3px 0 rgba(90,60,25,.12)}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px;background:var(--c);color:#fff}
+  .cal-head h2{margin:0;text-align:center;font-family:var(--font-display);font-size:26px;line-height:1.1}
+  .cal-head h2 small{display:block;font-family:var(--font-text);font-size:12px;font-weight:400;opacity:.95}
+  .nav-btn{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:20px;background:rgba(255,255,255,.22)}
+  .nav-btn:hover{background:rgba(255,255,255,.38)}
+  .wk,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+  .wk span{padding:6px 0;text-align:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--c3);border-bottom:1px solid var(--line)}
+  .wk span:first-child{color:#C0392B}.wk span:last-child{color:#2E6DA4}
+  .day{all:unset;box-sizing:border-box;min-height:58px;padding:4px 3px;border-right:1px solid #EFE3C8;border-bottom:1px solid #EFE3C8;
+       display:flex;flex-direction:column;gap:2px;font-size:12px;overflow:hidden;min-width:0}
+  .grid > :nth-child(7n){border-right:0}
+  .day.blank{background:#FAF4E4}
+  .day .n{font-weight:700;font-size:13px;color:var(--ink)}
+  .day.sun .n{color:#C0392B}.day.sat .n{color:#2E6DA4}
+  .day.has{cursor:pointer;background:var(--c3)}
+  .day.has:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+  .day .tag{display:block;font-size:10px;line-height:1.2;padding:1px 2px;border-radius:3px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.4px}
+  .tag.big{background:#B3262E;color:#fff}
+  .tag.bd{background:#F6DDF0;color:#8A2F77}
+  .tag.st{background:#C2410C;color:#fff}
+  .tag.chk{background:#DCEBF6;color:#245C85}
+  .day.first .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--guild);color:#fff}
+  .month-notes{margin:var(--s-3) 0 0;padding:10px 12px;border-radius:8px;background:var(--c3);border:1px dashed var(--c)}
+  .month-notes h3,.month-list h3{margin:0 0 4px;font-size:13px;color:var(--c2)}
+  .month-notes ul,.month-list ul{list-style:none;padding:0;margin:0}
+  .month-notes li{display:flex;gap:6px;font-size:13.5px;line-height:1.5;margin:3px 0}
+  .month-list{margin:var(--s-3) 0 0}
+  .row-btn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:7px 4px;border-bottom:1px dotted var(--line);font-size:14px}
+  .row-btn:hover{background:var(--c3)}
+  .row-btn b{flex:none;width:46px;color:var(--c2)}
+  i.ic{font-style:normal;flex:none;width:16px;text-align:center}
+  .k-big{color:var(--stamp);font-weight:700}.k-bd{color:#A0478C}.k-chk{color:var(--sky)}.k-story{color:#C2410C;font-weight:700}
+  .legend{list-style:none;padding:0;margin:var(--s-4) 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+  .majo{margin:var(--s-5) 0 0;padding:var(--s-3) var(--s-4);border:2px dashed var(--stamp);border-radius:8px;background:#FFF4EE}
+  .majo h2{margin:0 0 4px;font-family:var(--font-display);font-size:17px;color:var(--stamp)}
+  .majo p{margin:0;font-size:14px;line-height:1.6}
+  .pop-month{font-family:var(--font-display);font-size:13px;color:var(--muted);margin:0 0 4px}
+  .pop .ev{list-style:none;padding:0;margin:var(--s-2) 0 0}
+  .pop .ev li{display:flex;gap:6px;margin:6px 0;font-size:14.5px;line-height:1.55}
+  .pop .ev li i{font-style:normal;flex:none;width:18px;text-align:center}
+  .cal-postit{margin:var(--s-7) var(--s-3) 0 auto;max-width:300px}
+  .tag.evt{background:#DFF1E4;color:#1E6B3A}.tag.req{background:#DDF0EF;color:#1D6663}.tag.oth{background:#EEE6D6;color:#5B4A33}
+  .k-evt{color:#1E6B3A}.k-req{color:#1D6663}.k-oth{color:#5B4A33}
+  .pop .by{margin:var(--s-2) 0 0;font-size:12.5px;color:var(--muted)}
+  .suggest{margin:var(--s-5) 0 0;padding:var(--s-4);border-radius:10px;background:#FFFCF2;border:2px solid var(--guild);box-shadow:0 3px 0 rgba(31,90,68,.18)}
+  .suggest h2{margin:0 0 2px;font-family:var(--font-display);font-size:18px;color:var(--guild)}
+  .suggest .hint{margin:0 0 var(--s-3);font-size:13px;color:var(--muted);line-height:1.5}
+  .suggest fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .suggest label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
+  .suggest .full{grid-column:1/-1}
+  .suggest input,.suggest select,.suggest textarea{font:inherit;font-weight:400;font-size:15px;padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+  .suggest textarea{min-height:84px;resize:vertical}
+  .suggest small{font-weight:400;color:var(--muted)}
+  .suggest .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .suggest button[type=submit]{grid-column:1/-1;padding:11px;border:0;border-radius:8px;background:var(--guild);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .suggest button[disabled]{opacity:.6;cursor:default}
+  .suggest fieldset[disabled]{opacity:.55}
+  #sg-msg{grid-column:1/-1;margin:0;min-height:1.4em;font-size:13.5px;color:var(--guild);font-weight:700}
+  #sg-msg[data-bad="1"]{color:var(--stamp)}
+  .emu{margin:var(--s-2) 0 0;font-size:12px;color:#8A5A00;background:#FFF4CC;padding:4px 8px;border-radius:4px}
+</style>
+</head>
+<body data-page="cal">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 별첨</p>
+    <h1 class="doc-title">길드 일정표</h1>
+  </header>
+  <div class="rule">✦</div>
+  <p class="cal-lead">신입이 들어오는 봄부터 한 해를 적었어요. 표시가 있는 날짜를 누르면 자세한 내용이 열려요.</p>
+  <p class="story-note"><b class="k-story">⚑ 첫해 사건</b>은 이야기의 첫해에 창구로 들어오는 일이에요. 적힌 날 앞뒤로 들어오고, 극 중 인물들은 미리 알지 못해요.</p>
+
+  <div id="wrap">
+    <div class="chips" id="chips" role="group" aria-label="달 고르기"></div>
+    <div class="cal">
+      <div class="cal-head">
+        <button class="nav-btn" id="prev" type="button" aria-label="이전 달">‹</button>
+        <h2 id="mtitle" aria-live="polite"></h2>
+        <button class="nav-btn" id="next" type="button" aria-label="다음 달">›</button>
+      </div>
+      <div class="wk" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="month-notes" id="notes"></div>
+    <div class="month-list" id="list"></div>
+  </div>
+
+  <form class="suggest" id="suggest" aria-labelledby="sg-t" autocomplete="off">
+    <h2 id="sg-t">일정 올리기</h2>
+    <p class="hint">달력에 넣고 싶은 일정을 적어 주세요. 길드장(관리자)이 확인하고 승인하면 모두의 달력에 나타나요.</p>
+    <fieldset>
+      <label>달<select name="m" id="sg-m"></select></label>
+      <label>날<select name="d" id="sg-d"></select></label>
+      <label class="full">종류<select name="kind">
+        <option value="event">◆ 행사</option><option value="birthday">♥ 생일</option>
+        <option value="request">✉ 의뢰</option><option value="etc">● 기타</option></select></label>
+      <label class="full">짧은 이름 <small>(달력 칸에 보임, 8자까지)</small><input name="title" maxlength="8" required></label>
+      <label class="full">자세한 내용 <small>(300자까지)</small><textarea name="body" maxlength="300"></textarea></label>
+      <label class="full">올린 사람 <small>(선택, 20자까지)</small><input name="name" maxlength="20"></label>
+      <label class="trap" aria-hidden="true">비워 두세요<input name="website" tabindex="-1"></label>
+      <button type="submit">승인 요청 보내기</button>
+      <p id="sg-msg" role="status"></p>
+    </fieldset>
+    <p class="emu" id="sg-emu" hidden>이 PC 시험 모드: 로컬 에뮬레이터에 저장됩니다(실제 사이트에는 안 올라감).</p>
+  </form>
+
+  <ul class="legend">
+    <li><span class="k-big">★</span> 큰 날</li>
+    <li><span class="k-bd">♥</span> 생일</li>
+    <li><span class="k-story">⚑</span> 첫해 사건</li>
+    <li><span class="k-chk">⚙</span> 지맥 점검</li>
+    <li>✎ 자주 들어오는 의뢰</li>
+    <li><span class="k-evt">◆</span><span class="k-req">✉</span><span class="k-oth">●</span> 승인된 올린 일정</li>
+  </ul>
+
+  <section class="majo" aria-labelledby="majo-t">
+    <h2 id="majo-t">마조는 해마다 정해진 날이 없어요</h2>
+    <p>지맥 범람에는 정해진 주기가 없습니다. 광장 종이 평소와 다르게 울리면 성문이 닫히고, 끝날 때까지 다시 열리지 않아요. 고랭크 모험가는 소집됩니다. 첫해의 마조는 <b class="k-story">⚑ 11월 24일</b>에 옵니다.</p>
+  </section>
+
+  <p class="postit cal-postit">생일은 제가 다 적어 뒀어요.<br>길드장님 것까지요. 본인은 맨날 잊으시거든요 ♪<span class="by">— 리네</span></p>
+</main>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+  <button class="pop-x" type="button" aria-label="닫기">×</button>
+  <div id="pop-body"></div>
+</dialog>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+<script src="js/popup.js?v=20261209e"></script>
+<script type="module" src="js/schedule-live.js?v=20261209e"></script>
+<script>
+(function () {
+  const ICON = { big:"★", bd:"♥", st:"⚑", chk:"⚙", job:"✎", etc:"·", evt:"◆", req:"✉", oth:"●" };
+  const CLS = { big:"k-big", bd:"k-bd", st:"k-story", chk:"k-chk", job:"", etc:"", evt:"k-evt", req:"k-req", oth:"k-oth" };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+  let LIVE = [];                                       // 승인된 올린 일정(js/schedule-live.js가 채움)
+  const SEASON = { 3:"spring",4:"spring",5:"spring",6:"summer",7:"summer",8:"summer",9:"autumn",10:"autumn",11:"autumn",12:"winter",1:"winter",2:"winter" };
+  const SNAME = { spring:["봄","새 얼굴이 많은 철"], summer:["여름","장마와 서리잔의 철"], autumn:["가을","한 해 중 가장 바쁜 철"], winter:["겨울","성 안 잡일이 느는 철"] };
+  const ORDER = [3,4,5,6,7,8,9,10,11,12,1,2];
+  // d: 날짜(칸에 표시) · tag: 칸에 들어가는 짧은 말 · txt: 팝업 내용. d 없음 = 이달 내내/때만 정해진 일.
+  const EV = {
+    3:[ {d:2,t:"st",tag:"첫 근무",txt:"첫 근무일. 서쪽 성문 밖에 멈춘 짐수레 조사 의뢰가 들어옴"},
+        {d:20,t:"bd",tag:"펜릭",txt:"노아 펜릭 생일. 진짜 생일은 몰라서 고아원에 들어온 날로 친다. 아이들이 몰래 준비함"},
+        {when:"내내",t:"etc",txt:"신입이 들어오는 철. 모험가 신규 등록이 몰려 1번 창구가 붐빔"},
+        {when:"의뢰",t:"job",txt:"겨울에 망가진 울타리·수로 손보기, 들쥐 같은 작은 마물 퇴치"} ],
+    4:[ {d:20,t:"st",tag:"첫 C급",txt:"이 무렵 카엘·펜릭 파티가 처음으로 C급 의뢰를 받으러 옴"},
+        {when:"중",t:"chk",txt:"봄 정기 지맥 점검. 유리골·냉기골 설비가 반나절씩 멎음. 날짜는 길드가 게시판과 시장에 미리 알림"},
+        {when:"내내",t:"etc",txt:"눈 녹은 산길이 열려 잿빛등 은광 수레가 다시 내려옴"},
+        {when:"의뢰",t:"job",txt:"약초 채집 동행, 산길 수레 호위"} ],
+    5:[ {d:14,t:"bd",tag:"리네",txt:"리네 베넷 생일. 해마다 새 유행 하나를 자기 선물로 산다"},
+        {d:28,t:"st",tag:"숲 소문",txt:"이 무렵 리네가 상단 손님에게서 \"숲이 넓어진다\"는 소문을 처음 들음. 아직 소문일 뿐"},
+        {when:"중순",t:"etc",txt:"냉기골 서리잔 첫맛"},
+        {when:"의뢰",t:"job",txt:"약초 채집, 장터 배달"} ],
+    6:[ {d:15,t:"st",tag:"멧돼지",txt:"이 무렵 너른들 밭에 바늘멧돼지 무리가 나옴. C급 퇴치 의뢰"},
+        {when:"말",t:"etc",txt:"장마 시작"},
+        {when:"의뢰",t:"job",txt:"너른들 곡물 수레 호위, 밭 마물 퇴치"} ],
+    7:[ {d:10,t:"st",tag:"마을 구조",txt:"이 무렵 장마로 고립된 곡창 마을 구조 의뢰(B급)"},
+        {d:22,t:"bd",tag:"레온",txt:"레온하르트 크로웰 생일. 기사단원들이 몰래 준비하고, 본인은 매년 모르는 척"},
+        {when:"중순까지",t:"etc",txt:"장마. 너른들 강이 넘쳐 곡물 수레가 늦음. 지맥 범람이 아니라 그냥 물난리"},
+        {when:"의뢰",t:"job",txt:"상로 진흙길 수레 빼기, 물난리 뒤 잃어버린 가축 찾기"} ],
+    8:[ {d:12,t:"st",tag:"승급 심사",txt:"이 무렵 카엘의 B급 승급 심사. 길드장이 심사하고, 합격 여부는 실적과 결과에 따름"},
+        {when:"한여름",t:"etc",txt:"냉기골 창고 대목. 서리잔 가판 줄이 김"},
+        {when:"말",t:"etc",txt:"세이라 님이 며칠 휴가. 어디 가는지는 아무도 모름"},
+        {when:"의뢰",t:"job",txt:"벌레 같은 마물 퇴치, 곡창 수레 호위"} ],
+    9:[ {d:20,t:"st",tag:"폐광 종",txt:"이 무렵 잿빛등에서 폐광 종소리와 실종 광부 소문이 내려옴"},
+        {d:27,t:"bd",tag:"가렛",txt:"가렛 헤일 길드장 생일(사과 철). 본인이 자꾸 잊어서 리네가 적어 둠"},
+        {when:"중",t:"chk",txt:"가을 정기 지맥 점검"},
+        {when:"내내",t:"etc",txt:"수확철. 곡창 수레가 몇 배로 늘어 호위 의뢰가 쏟아짐"} ],
+    10:[{d:8,t:"big",tag:"개국절",txt:"개국절. 초대 황제가 여러 도시와 공동 방위 맹약을 맺은 날. 성문에 황실과 종달새 길드의 깃발을 함께 걸고 성 안 시장을 엶. 그 주는 창구가 가장 바쁨"},
+        {d:14,t:"st",tag:"던전 정찰",txt:"개국절 다음 주, 첫 던전 입구 정찰 의뢰(B급)가 게시판에 오름"},
+        {when:"말",t:"etc",txt:"너른들 수확제. 허수아비를 태워 한 해를 닫음"},
+        {when:"의뢰",t:"job",txt:"시장 경비, 수레 호위, 분실물 찾기"} ],
+    11:[{d:5,t:"st",tag:"지맥 경고",txt:"이 무렵 황실 마법사가 루덴 바깥 지맥이 불안하다고 알리고 임시 점검을 함"},
+        {d:18,t:"bd",tag:"세이라",txt:"세이라 발렌 생일. 스승이 정해 준 첫서리 날"},
+        {d:24,t:"st",tag:"첫 마조",txt:"첫 마조. 성문이 닫히고 고랭크 모험가가 소집됨. 사흘 안팎 이어짐"},
+        {when:"내내",t:"etc",txt:"첫서리. 상로의 마지막 큰 상단이 들어옴"},
+        {when:"의뢰",t:"job",txt:"겨울 땔감·식량 비축 운반"} ],
+    12:[{when:"초",t:"st",txt:"마조 피해 정산과 뒷수습 의뢰(성벽 수리, 판잣길 사람들 돌보기, 마물 마석 회수)"},
+        {when:"내내",t:"etc",txt:"눈마루 길과 광산 윗길이 막힘. 성 밖 의뢰가 줄어듦"},
+        {when:"말",t:"etc",txt:"길드 한 해 장부 결산. 리네와 서기가 가장 바쁜 때"},
+        {when:"의뢰",t:"job",txt:"눈 치우기, 지붕 수리, 땔감 배달"} ],
+    1:[ {d:1,t:"big",tag:"새해",txt:"새해. 광장 종을 평소보다 길게 침"},
+        {d:15,t:"bd",tag:"카엘",txt:"카엘 에버트 생일. 겉으로는 \"애도 아니고\"라지만 소박한 축하에 약함"},
+        {when:"의뢰",t:"job",txt:"성 안 잡일"} ],
+    2:[ {when:"내내",t:"etc",txt:"가장 추운 달. 굶주린 마물이 성문 가까이 내려오지만 평소 수준"},
+        {when:"말",t:"etc",txt:"다음 해 신입 접수원 모집 공고"},
+        {when:"의뢰",t:"job",txt:"성문 근처 마물 퇴치, 땔감 배달"} ],
+  };
+  const WD = "일월화수목금토";
+  const evOf = m => EV[m].concat(LIVE.filter(e => e.m === m));
+  const year = m => m >= 3 ? 2026 : 2027;            // 3월 2일이 월요일이 되는 달력
+  const dow = (m, d) => new Date(year(m), m - 1, d).getDay();
+  const days = m => new Date(year(m), m, 0).getDate();
+  const li = e => `<li><i class="ic ${CLS[e.t]}" aria-hidden="true">${ICON[e.t]}</i><span class="${e.t === "big" || e.t === "bd" || e.t === "st" ? CLS[e.t] : ""}">${e.when && e.when !== "의뢰" ? `<b>${e.when}</b> · ` : ""}${esc(e.txt)}</span></li>`;
+  const $ = id => document.getElementById(id);
+  let cur = 3;
+
+  $("chips").innerHTML = ORDER.map(m => `<button class="chip ${SEASON[m]}" type="button" data-m="${m}">${m}월</button>`).join("");
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(+b.dataset.m); });
+  $("prev").addEventListener("click", () => show(ORDER[(ORDER.indexOf(cur) + 11) % 12]));
+  $("next").addEventListener("click", () => show(ORDER[(ORDER.indexOf(cur) + 1) % 12]));
+
+  function openDay(m, d) {
+    const list = evOf(m).filter(e => e.d === d);
+    const s = SNAME[SEASON[m]];
+    Popup.open(`<p class="pop-month">${s[0]} · ${s[1]}</p><h2 id="pop-t">${m}월 ${d}일 (${WD[dow(m, d)]})</h2>
+      <ul class="ev">${list.map(e => `<li><i class="${CLS[e.t]}" aria-hidden="true">${ICON[e.t]}</i><span>${e.live ? `<b>${esc(e.tag)}</b> · ` : ""}${esc(e.txt)}${e.live && e.by ? `<span class="by"> — ${esc(e.by)} 올림</span>` : ""}</span></li>`).join("")}</ul>`);
+  }
+
+  function show(m) {
+    cur = m;
+    const sid = SEASON[m], s = SNAME[sid];
+    $("wrap").className = sid;
+    $("mtitle").innerHTML = `${m}월<small>${s[0]} · ${s[1]}</small>`;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-current", +c.dataset.m === m ? "true" : "false"));
+    const lead = dow(m, 1), n = days(m);
+    let h = "";
+    for (let i = 0; i < lead; i++) h += `<div class="day blank"></div>`;
+    for (let d = 1; d <= n; d++) {
+      const w = dow(m, d), list = evOf(m).filter(e => e.d === d);
+      const cls = `day${w === 0 ? " sun" : w === 6 ? " sat" : ""}${list.length ? " has" : ""}${m === 3 && d === 2 ? " first" : ""}`;
+      const inner = `<span class="n">${d}</span>${list.map(e => `<span class="tag ${e.t}">${ICON[e.t]}${esc(e.tag)}</span>`).join("")}`;
+      h += list.length
+        ? `<button class="${cls}" type="button" data-d="${d}" aria-label="${m}월 ${d}일 ${esc(list.map(e => e.tag).join(", "))}">${inner}</button>`
+        : `<div class="${cls}">${inner}</div>`;
+    }
+    const tail = (7 - ((lead + n) % 7)) % 7;
+    for (let i = 0; i < tail; i++) h += `<div class="day blank"></div>`;
+    $("grid").innerHTML = h;
+    const notes = evOf(m).filter(e => !e.d);
+    $("notes").innerHTML = notes.length ? `<h3>날짜 없이 이달에</h3><ul>${notes.map(li).join("")}</ul>` : "";
+    const dated = evOf(m).filter(e => e.d).sort((a, b) => a.d - b.d);
+    $("list").innerHTML = dated.length ? `<h3>이달 날짜별 일정</h3><ul>${dated.map(e =>
+      `<li><button class="row-btn" type="button" data-d="${e.d}"><b>${m}/${e.d}</b><i class="ic ${CLS[e.t]}" aria-hidden="true">${ICON[e.t]}</i><span class="${CLS[e.t]}">${esc(e.tag)}${e.t === "bd" && !e.live ? " 생일" : ""}</span></button></li>`).join("")}</ul>` : "";
+    history.replaceState(null, "", location.pathname + location.search + "#" + m);
+    if ($("sg-m") && !$("suggest").contains(document.activeElement)) { $("sg-m").value = String(m); window.RudenCal?.fillDays(); }
+  }
+  $("grid").addEventListener("click", e => { const b = e.target.closest(".day.has"); if (b) openDay(cur, +b.dataset.d); });
+  $("list").addEventListener("click", e => { const b = e.target.closest(".row-btn"); if (b) openDay(cur, +b.dataset.d); });
+  // 올리기 폼: 달·날 고르기(2월 28일, 30일 달 맞춤)
+  const sm = $("sg-m"), sd = $("sg-d");
+  sm.innerHTML = ORDER.map(m => `<option value="${m}">${m}월</option>`).join("");
+  const fillDays = () => { const keep = +sd.value || 1, n = days(+sm.value);
+    sd.innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${i + 1}일</option>`).join("");
+    sd.value = String(Math.min(keep, n)); };
+  sm.addEventListener("change", fillDays);
+  fillDays();
+  window.RudenCal = { setLive(list) { LIVE = list; show(cur); }, fillDays };
+  const h = +location.hash.slice(1);
+  show(EV[h] ? h : 3);
+})();
+</script>
+</body>
+</html>

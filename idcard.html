@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2F1B">
+<title>직원 증표 발급 — 3번 창구 인수인계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Nanum+Pen+Script&amp;family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@600;700&amp;family=Song+Myung&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209n">
+<style>
+  :root{--aura:#1F5A44}
+  [data-page="id"] .sheet{padding-top:clamp(22px,6vw,36px);padding-bottom:var(--s-6)}
+  [data-page="id"] .doc-head{margin-bottom:0}
+  .id-divider{margin:var(--s-3) 0 var(--s-5)}
+
+  /* ── 재능 등급 배지 F~S ── */
+  .gr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:var(--font-latin);font-size:15px;font-weight:600;line-height:1;flex:none;
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.25)}
+  .gr.sm{width:22px;height:22px;font-size:12px}
+  .gr.big{width:76px;height:76px;font-size:40px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 0 3px var(--gold),0 6px 18px rgba(0,0,0,.3)}
+  .g0{background:#D8CDB8;color:#4A3E31}
+  .g1{background:#BFAE8E;color:#2B211A}
+  .g2{background:#8A6A3A;color:#FBF3DE}
+  .g3{background:#3E7393;color:#FBF3DE}
+  .g4{background:#1F5A44;color:#FBF3DE}
+  .g5{background:#9E1B24;color:#FBF3DE}
+  .g6{background:radial-gradient(circle at 35% 30%,#FFF1B8,#E3B24A 55%,#A8761F);color:#2B211A;box-shadow:0 0 0 2px #F2D27A,0 0 14px 3px rgba(242,210,122,.75)}
+
+  /* ── 증표 카드 ── */
+  .card3d{perspective:1200px;max-width:320px;margin:0 auto}
+  .card-inner{position:relative;aspect-ratio:5/8;transition:transform .9s cubic-bezier(.5,0,.2,1);transform-style:preserve-3d;transform:rotate(-1.5deg)}
+  @media (min-width:370px){.card-inner{aspect-ratio:2/3}}
+  #card.flipped .card-inner{transform:rotateY(180deg) rotate(1.5deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    padding:var(--s-5) var(--s-4);display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:radial-gradient(ellipse at 50% 40%,#FBF3DE 0%,#F0DDB5 75%,#DDBF86 100%);
+    box-shadow:inset 0 0 36px rgba(120,75,25,.3),0 12px 28px rgba(0,0,0,.45);border-radius:6px;
+  }
+  .face::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(185,137,46,.75);border-radius:3px;pointer-events:none}
+  .face::after{content:"";position:absolute;top:-9px;left:50%;width:46px;height:18px;margin-left:-23px;border:3px solid var(--brass);border-bottom:0;border-radius:23px 23px 0 0}
+  .back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 30%,color-mix(in oklab,var(--aura) 14%,#FBF3DE) 0%,#F0DDB5 70%,#DDBF86 100%)}
+  .face .crest{width:56px;height:56px;margin:var(--s-2) auto var(--s-1)}
+  .face h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:var(--s-1) 0 0}
+  .face .latin{font-size:11px;color:#795523}
+  .face dl{width:100%;margin:var(--s-4) 0 0;text-align:left;font-size:14px}
+  .face dl div{display:flex;gap:var(--s-2);border-bottom:1px solid var(--line);padding:6px 2px}
+  .face dt{color:var(--muted);font-weight:650;width:4.2em;flex:none}
+  .face dd{margin:0}
+  .face.front{background:
+    radial-gradient(ellipse at 50% 32%,#fff6df 0%,transparent 66%),
+    repeating-linear-gradient(135deg,#62421d0b 0 1px,transparent 1px 5px),
+    linear-gradient(150deg,#f8e9c9,#e4c58f)}
+  .face.front::before{outline:1px solid #986e3590;outline-offset:-5px}
+  .front .crest{width:66px;height:66px}
+  .front h2{font-size:clamp(17px,5.1vw,22px)}
+  .front dl{background:#fff8df70;border-block:1px solid var(--line)}
+  .front dl div{padding-inline:var(--s-2)}
+  .front dl div:last-child{border-bottom:0}
+  .counter-mark{display:grid;place-items:center;flex:1;min-height:40px;width:100%;color:#855b29;
+    font:600 clamp(28px,8vw,42px)/1 var(--font-latin);letter-spacing:.12em}
+  .counter-mark::before,.counter-mark::after{content:"";grid-area:1/1;width:70%;height:1px;
+    background:linear-gradient(90deg,transparent,#b8892e90 27%,transparent 35% 65%,#b8892e90 73%,transparent)}
+  .counter-mark span{grid-area:1/1;opacity:.42}
+  .sigline label{font-weight:700;letter-spacing:.08em}
+  .sigline{margin-top:auto;width:100%}
+  .sigline label{display:block;font-size:14px;color:var(--muted);text-align:left;margin-bottom:2px}
+  .sigline input{width:100%;font-family:var(--font-hand);font-size:32px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:2px 4px;outline:none;text-align:center;min-height:48px}
+  .sigline input:focus{border-bottom-color:var(--guild);background:rgba(255,250,235,.5)}
+  .err{font-size:13px;color:var(--pen);margin:4px 0 0}
+  .back h3{font-size:14px;color:var(--muted);margin:var(--s-1) 0 0;font-weight:600}
+  .back .who{font-family:var(--font-display);font-size:clamp(23px,6.9vw,28px);font-weight:700;line-height:1.3;color:var(--ink);margin:2px 0 0;overflow-wrap:anywhere}
+  .back .title{font-family:var(--font-display);font-weight:700;color:var(--aura);font-size:21px;margin:var(--s-2) 0 0;filter:brightness(.85)}
+  .back .type{font-size:13px;color:var(--muted);margin:2px 0 var(--s-3)}
+  .els{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;width:100%}
+  .els li{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;font-size:12px;color:var(--c);min-height:48px}
+  .els li span{font-weight:700;white-space:nowrap}
+  .els li .gr{position:absolute;top:14px;right:2px}
+  .els li .el-label{color:var(--ink)}
+  .els li:not(:has(.element-seal)){padding-top:5px}
+  .els li:not(:has(.element-seal)) .gr{position:static}
+  .element-seal{--metal:#f6dda2;display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #ae8246;
+    border-radius:30%;position:relative;color:var(--metal);
+    background:radial-gradient(ellipse at 28% 12%,color-mix(in oklab,var(--c),#fff1d0 31%),var(--c) 46%,#16120d 100%);
+    box-shadow:inset 0 0 0 2px #1d120855,inset 0 2px 2px #fff0c281,0 3px 5px #29160745}
+  .element-seal::before{content:"";position:absolute;inset:3px;border:1px solid #fcdda45c;border-radius:inherit}
+  .element-seal svg{width:65%;height:65%;filter:drop-shadow(0 1px 0 #160e08) drop-shadow(0 0 3px #ffe7ab48)}
+  .element-seal.dim{filter:saturate(.3)}
+  .gseal{position:absolute;right:16px;bottom:18px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--font-latin);font-size:30px;color:#FBF3DE;transform:rotate(-10deg);
+    background:radial-gradient(circle at 35% 30%,#D8434B,#9E1B24 60%,#6E0F16);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 4px rgba(0,0,0,.12)}
+  #card.stamping .gseal{animation:thump .45s .95s cubic-bezier(.2,.8,.3,1.2) both}
+  .back .gseal-cap{position:absolute;right:26px;bottom:86px;font-size:11px;color:var(--muted);transform:rotate(-10deg)}
+
+  .actions{display:flex;justify-content:center;margin-top:var(--s-5)}
+  .btn{font-family:var(--font-text);font-size:16px;font-weight:700;color:var(--bg);cursor:pointer;
+    background:linear-gradient(180deg,#2A6F55,var(--guild));border:1px solid #154032;border-radius:var(--r-btn);
+    padding:var(--s-3) var(--s-5);min-height:48px;box-shadow:inset 0 0 0 2px rgba(201,154,59,.55),0 3px 8px rgba(0,0,0,.25)}
+  .btn--ghost{background:transparent;color:var(--guild);box-shadow:none;border:1.5px solid var(--guild)}
+  #issue-form .actions{margin-top:var(--s-4)}
+  #issue-form .actions .btn{width:min(100%,320px)}
+  .btn:focus-visible,.ritual-skip:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+  #issue-actions[hidden]{display:none}
+  /* ── 감정 의식(마법진) ── */
+  .ritual{position:fixed;inset:0;z-index:80;overflow:hidden;cursor:pointer;opacity:0;transition:opacity .45s;
+    background:radial-gradient(ellipse at 48% 40%,#3b3124,transparent 54%),
+      repeating-linear-gradient(115deg,#e0c99808 0 1px,transparent 1px 5px),#141713}
+  .ritual.on{opacity:1}
+  .ritual canvas{position:absolute;inset:0;width:100%;height:100%}
+  .ritual > svg{position:absolute;left:50%;top:42%;width:min(82vw,48vh,420px);height:auto;transform:translate(-50%,-50%);overflow:visible}
+  .rc-ln,.rc-petal{fill:none;stroke:url(#rc-brass);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1}
+  .on .rc-ln{animation:draw 2.5s ease-out forwards}
+  .on .rc-ln.l2{animation-delay:.2s}
+  .on .rc-petal{animation:draw 2.2s .6s ease-out forwards}
+  .rc-cloud{fill:none;stroke:#ae925e;stroke-width:1;opacity:0}
+  .on .rc-cloud{animation:sigil-gild 2.3s .35s both}
+  .ritual-frame{position:absolute;inset:clamp(12px,4vw,42px);pointer-events:none;border:1px solid #e6c68152;
+    outline:1px solid #e6c68126;outline-offset:-6px;
+    background:
+      linear-gradient(#e6c681aa,#e6c681aa) 0 0/30px 2px,
+      linear-gradient(#e6c681aa,#e6c681aa) 100% 0/30px 2px,
+      linear-gradient(#e6c681aa,#e6c681aa) 0 100%/30px 2px,
+      linear-gradient(#e6c681aa,#e6c681aa) 100% 100%/30px 2px;
+    background-repeat:no-repeat}
+  .rc-ticks,.rc-diamonds,.rc-core-mark{fill:none;opacity:0;stroke:#f4d58e}
+  .rc-ticks{stroke-dasharray:1 6.8;stroke-width:3}
+  .rc-diamonds{stroke-width:1.6}
+  .on .rc-ticks{animation:sigil-gild 1.2s .35s both}
+  .on .rc-diamonds{animation:sigil-gild 1.2s 1s both}
+  .rc-core-mark{stroke-width:1.2}
+  .on .rc-core-mark{animation:sigil-gild 1.4s .5s both}
+  .burst .rc-core-mark{opacity:0;animation:none}
+  .rc-verdict{opacity:0;transform-origin:150px 150px}
+  .rc-verdict text{text-anchor:middle;fill:#ffe3a6;font:600 30px var(--font-latin)}
+  .burst .rc-verdict{animation:stamp .65s cubic-bezier(.22,.76,.35,1) both}
+  .node .plate{fill:var(--c);fill-opacity:var(--o);stroke:url(#rc-brass);stroke-width:1.2}
+  .node .rim{fill:none;stroke:#f5daa5;stroke-opacity:.52;stroke-width:.65}
+  .node text{fill:#fff0ce;font-size:11px;font-family:var(--font-text);text-anchor:middle;font-weight:650}
+  .node use{color:#ffe0a3}
+  .node{opacity:0;transform-box:fill-box;transform-origin:center}
+  .on .node{animation:pop .85s var(--d) ease-out forwards}
+  .peak .node.top .plate{fill-opacity:1;filter:drop-shadow(0 0 7px #e9b45f96);stroke-width:2}
+  .ritual-fx{position:absolute;inset:0;pointer-events:none}
+  .fx-rays,.fx-beam,.fx-ring{position:absolute;left:50%;top:42%;opacity:0}
+  .fx-rays{width:min(100vw,530px);aspect-ratio:1;margin:0;
+    background:repeating-conic-gradient(from 4deg,var(--aura) 0deg,transparent 9deg,transparent 24deg);
+    mask-image:radial-gradient(circle,#000 3%,#0009 42%,transparent 72%)}
+  .fx-beam{width:var(--beam,clamp(48px,20vw,120px));height:42%;top:0;transform-origin:bottom;
+    background:linear-gradient(90deg,transparent,var(--aura) 28%,#FFF6D9 50%,var(--aura) 72%,transparent);
+    mask-image:linear-gradient(transparent,#000 74%,#000)}
+  .fx-ring{width:min(72vw,320px);aspect-ratio:1;border:2px solid color-mix(in oklab,var(--aura),#FFF2BD 65%);border-radius:50%}
+  .fx-ring:nth-of-type(4){--delay:.25s}.fx-ring:nth-of-type(5){--delay:.5s}
+  .fx-f .ritual-fx,.fx-e .fx-rays,.fx-d .fx-rays,.fx-e .fx-ring ~ .fx-ring,.fx-d .fx-ring ~ .fx-ring{display:none}
+  .fx-e{--beam:42px;--ring-scale:1.15}.fx-d{--beam:58px;--ring-scale:1.35}
+  .fx-a{--beam:clamp(96px,34vw,175px);--ring-scale:2.4}
+  .fx-s{--beam:clamp(120px,40vw,220px);--ring-scale:2.8}
+  .fx-a .fx-rays,.fx-s .fx-rays{background:repeating-conic-gradient(#f1c881 0deg,transparent 7deg 21deg)}
+  .peak .fx-rays{animation:rays 4s ease-out both}
+  .peak .fx-beam{animation:beam 1.65s ease-out both}
+  .burst .fx-ring{animation:ripple 1.55s var(--delay,0s) ease-out both}
+  .ritual-text{position:absolute;left:50%;bottom:20%;width:min(calc(100% - 64px),460px);translate:-50% 0;margin:0;
+    padding:var(--s-3);text-align:center;color:#F3E6CC;border-block:1px solid #e6c68152;
+    background:linear-gradient(90deg,transparent,#160c08ed 15% 85%,transparent);
+    font-family:var(--font-display);font-size:clamp(16px,4.7vw,21px);font-weight:600;text-shadow:0 0 12px #000;opacity:0}
+  .ritual-text.in{animation:rise .45s forwards}
+  .ritual-skip{position:absolute;left:50%;translate:-50% 0;bottom:calc(7% + env(safe-area-inset-bottom));min-height:44px;
+    white-space:nowrap;padding:var(--s-2) var(--s-4);margin:0;border:1px solid #e6c68160;background:#1a100a;
+    color:#f3e6cc;font:14px var(--font-text);cursor:pointer}
+  .ritual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#FFF8E0,color-mix(in oklab,var(--aura) 50%,#fff) 40%,transparent 75%);opacity:0;pointer-events:none}
+  .ritual.flash::after{animation:flash .8s ease-out both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes sigil-gild{from{opacity:0}to{opacity:.63}}
+  @keyframes stamp{0%{opacity:0;transform:scale(1.28) rotate(-13deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+  @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.89)}to{opacity:1;transform:none}}
+  @keyframes rays{0%{opacity:0;transform:translate(-50%,-50%) rotate(0)}18%{opacity:.24}100%{opacity:0;transform:translate(-50%,-50%) rotate(23deg)}}
+  @keyframes beam{0%{opacity:0;transform:translateX(-50%) scaleY(0)}44%{opacity:.37;transform:translateX(-50%) scaleY(1)}100%{opacity:0;transform:translateX(-50%) scaleY(1)}}
+  @keyframes ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}14%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--ring-scale,1.9))}}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes flash{0%,100%{opacity:0}35%{opacity:.22}}
+
+  /* ── 결과 ── */
+  #result{margin-top:var(--s-6);scroll-margin-top:70px}
+  #result:focus{outline:none}
+  #result.show{animation:settle .6s cubic-bezier(.2,.7,.2,1) both}
+  .hero{text-align:center;padding:var(--s-5) var(--s-4);position:relative;border:1px solid var(--brass);
+    outline:1px solid #b8892e78;outline-offset:-5px;
+    background:radial-gradient(ellipse at 50% 18%,color-mix(in oklab,var(--aura) 23%,transparent),transparent 68%),#fbf0d8}
+  .hero-grade{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+  .hero-grade small{font-size:14px;font-weight:650;color:var(--muted)}
+  #result.show .hero-grade .gr{animation:thump .5s .2s cubic-bezier(.2,.8,.3,1.2) both}
+  .hero-type{margin:var(--s-3) 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+  .hero-title{margin:2px 0 0;font-family:var(--font-display);font-size:clamp(22px,6.2vw,28px);color:var(--aura);filter:brightness(.8)}
+  .hero-talk{margin:var(--s-3) auto 0;padding-top:var(--s-3);border-top:1px solid var(--line);
+    font-size:15px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+  .hero-talk strong{font-weight:700}
+  .hero-talk--s{font-size:20px;font-weight:700}
+  #result.show .hero-talk--s{animation:talk-shake .35s ease-out both}
+  @keyframes talk-shake{25%,75%{transform:translateX(2px)}50%{transform:translateX(-2px)}}
+  .record{margin-top:var(--s-5);border:1px solid var(--line);background:#fff6e050}
+  .record h2.sec{margin:0;padding:var(--s-2) var(--s-3);background:var(--guild);color:var(--bg);text-align:left;font-size:19px}
+  .record h2.sec small{color:inherit;font-weight:500}
+  .grow{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+  .grow>.gname,.grow>:last-child{padding:var(--s-2)}
+  .gname{font-size:14px;font-weight:650;color:var(--muted);background:var(--paper-2);border-right:1px solid var(--line)}
+  .gval{display:flex;align-items:center;gap:var(--s-2);font-size:15px}
+  .gval span{word-break:keep-all;overflow-wrap:break-word}
+  .sub{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;font-weight:500;color:var(--muted)}
+  .sub span{display:inline-flex;align-items:center;gap:4px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+  .chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px;border:1px solid #b99158;border-radius:4px;
+    font-size:14px;font-weight:700;color:var(--ink);
+    background:linear-gradient(152deg,#fff6e4,color-mix(in oklab,var(--c) 14%,#f1dfba));
+    box-shadow:inset 0 0 0 1px #fff4dc,0 2px 3px #65452b29}
+  .chip .element-seal{width:27px;height:29px}
+  .chip .el-label{white-space:nowrap}
+  .chip .gr{margin-left:auto}
+  .chip.dim{background:linear-gradient(#f9edcf,#e8d6b4)}
+  .record .form th{width:72px}
+  .record .form th,.record .form td{border-top:0;padding:var(--s-2)}
+  .record .form th{border-left:0}
+  .record .form td{border-right:0}
+  .record .form tr:last-child>*{border-bottom:0}
+  .row-actions{display:flex;flex-wrap:wrap;gap:var(--s-2);justify-content:center;margin:var(--s-5) 0}
+  .record-actions{margin:var(--s-3) 0 var(--s-4)}
+  .record-actions .btn{flex:1;padding-inline:var(--s-2);border-color:#997244;
+    background:linear-gradient(#fff4d9,#ebd2a4);box-shadow:inset 0 0 0 2px #fff4d9,0 2px 4px #64462332}
+  .record-actions .btn:hover{background:linear-gradient(#fff8e8,#f3dcad)}
+  .note-block{padding:var(--s-3);border:1px dashed var(--brass);background:#fff6df66}
+  .note-block h2.sec{margin:0 0 var(--s-2);text-align:left;font-size:19px}
+  .note-block .row-actions{margin:var(--s-2) 0 0}
+  .note-block .btn{width:100%}
+  textarea{display:block;width:100%;min-height:194px;font-family:var(--font-text);font-size:15px;line-height:1.6;color:var(--ink);
+    background:repeating-linear-gradient(#fffaecb3 0 calc(1.6em - 1px),#c9ae7e55 calc(1.6em - 1px) 1.6em);
+    background-origin:content-box;border:1px solid var(--line);padding:var(--s-3);border-radius:2px;resize:vertical}
+  .small{font-size:13px;color:var(--muted);text-align:center}
+  @media (prefers-reduced-motion:reduce){.card-inner{transition:none}#card.stamping .gseal,#result.show,#result.show .hero-grade .gr,#result.show .hero-talk--s{animation:none}}
+  .chip[data-tip]{cursor:help}
+  .chip[data-tip]:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+  .el-tip{position:absolute;z-index:70;max-width:220px;padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.5;pointer-events:none;
+    color:#FBF3DE;background:color-mix(in oklab,var(--c) 70%,#1a0f08);box-shadow:0 0 0 1px rgba(242,210,122,.6),0 6px 16px rgba(0,0,0,.35);animation:rise .18s ease-out}
+</style>
+</head>
+<body data-page="id">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="el-fire" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.5 2.1c1.7 4.8-5 6.1-3.9 10.3.9-.1 1.7-1.3 1.7-2.1 1.7 2.7-.2 4.2-.2 5.9 0 1.6 1 2.6 2 3.1-5.8-.2-7.9-3.1-7.5-6.1.5-4.2 5.4-6.6 7.9-11.1Zm3.2 6c.6 3 3.9 4.4 3.8 7.5-.1 3.4-3.5 5.5-7.6 5.5 1.5-.8 2.8-2.2 2.7-4.3-.1-2.4 2.1-4.6 1.1-8.7Z"/>
+    </symbol>
+    <symbol id="el-water" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2 14c3.7.5 5.6-1.8 7.7-5.1C11.5 6 14 4.2 16.8 5.5c2 .8 2.6 3.2 1.1 4.8-.7-2-2.8-2.2-4.2-.3-1.9 2.7 1.3 5.1 8.3 4-3.4 3.9-9.4 3.6-12.2.5-2.8 2.9-6 2.4-7.8-.5Z"/>
+      <path d="M4 19c2.1 1 3.8.8 6-.3 2.8 1.6 5.9 1.6 9 .4" fill="none" stroke="currentColor" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="el-wind" viewBox="0 0 24 24">
+      <path d="M2.7 13.1C8 12.6 9.3 6.5 15.6 6.5c3.9 0 5.6 4.2 2.4 6.1-2 1.2-3.8 0-3.6-1.3m-9.8 5.1c3.1-.1 5.5-3.2 8.5-2.5m-5 5c2.7-2.2 5.2-2.7 7.7-1.4" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="el-earth" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2 17 11.5 5l4.4 6 2.6-3.1L22 17h-5.1L12 10l-2 3.5-1.7-.8L5.3 17Zm1 2.2h18v1.1H3z"/>
+      <path d="m9 17 3-3.2 2.5 3.2z" fill="currentColor" opacity=".58"/>
+    </symbol>
+    <symbol id="el-light" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <path d="M12 2.8v3.1m0 12.2v3.1m9.2-9.2h-3.1m-12.2 0H2.8m15.7-6.5-2.2 2.2m-8.6 8.6-2.2 2.2m13 0-2.2-2.2M7.7 7.7 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="el-dark" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.6 3.2a8.9 8.9 0 1 0 8 11.8 7.7 7.7 0 0 1-8-11.8Z"/>
+      <path d="m17.2 4.7.7 2.3 2.4.7-2.4.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7Z" fill="currentColor" opacity=".72"/>
+    </symbol>
+    <path id="rc-leaf" d="M150 139C127 118 129 83 150 68c21 15 23 50 0 71Z" pathLength="1"/>
+    <path id="rc-breath" d="M47 81c12-14 26-10 31-3 8-10 21-9 29-3m-48 9c8-4 15-3 20 1m114 140c8-6 21-7 29 3 5-7 19-11 31 3m-32-10c5-4 12-5 20-1"/>
+    <linearGradient id="rc-brass" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#cea76b"/><stop offset=".36" stop-color="#ffe3ad"/>
+      <stop offset=".72" stop-color="#9d7443"/><stop offset="1" stop-color="#e6c483"/>
+    </linearGradient>
+  </defs>
+</svg>
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<nav class="tabs" aria-label="인수인계서 목차"></nav>
+
+<main id="top" class="sheet" tabindex="-1">
+  <header class="doc-head">
+    <span data-crest></span>
+    <p class="doc-no">인수인계서 · 첨부</p>
+    <h1 class="doc-title">길드 직원 증표</h1>
+  </header>
+  <div class="rule id-divider" aria-hidden="true">✦</div>
+
+  <form id="issue-form" autocomplete="off">
+    <div class="card3d" id="card">
+      <div class="card-inner">
+        <section class="face front" aria-label="직원 증표 앞면">
+          <span data-crest></span>
+          <p class="latin">LARK GUILD · LUDEN</p>
+          <h2>종달새 길드 직원 증표</h2>
+          <dl>
+            <div><dt>소속</dt><dd>1층 · 3번 창구</dd></div>
+            <div><dt>직무</dt><dd>모험가 의뢰 상담·배정</dd></div>
+            <div><dt>발급</dt><dd>길드장 가렛 헤일</dd></div>
+          </dl>
+          <div class="counter-mark" aria-hidden="true"><span>03</span></div>
+          <div class="sigline">
+            <label for="name">서명</label>
+            <input id="name" name="name" maxlength="12" placeholder="이름을 쓰세요" aria-describedby="name-err">
+            <p class="err" id="name-err" hidden>서명란이 비어 있음.</p>
+          </div>
+        </section>
+        <section class="face back" aria-label="직원 증표 뒷면, 마력 감정서">
+          <p class="latin" id="back-no">No. —</p>
+          <h3>마력 감정서</h3>
+          <p class="who" id="back-name"></p>
+          <p class="title" id="back-title"></p>
+          <p class="type" id="back-type"></p>
+          <ul class="els" id="back-els"></ul>
+          <span class="gseal-cap">종합</span>
+          <span class="gseal" id="back-seal"></span>
+        </section>
+      </div>
+    </div>
+    <div class="actions" id="issue-actions"><button class="btn" type="submit">✒ 서명하고 감정받기</button></div>
+  </form>
+
+  <section id="result" hidden tabindex="-1" aria-live="polite">
+    <div class="hero" id="r-hero"></div>
+
+    <div class="record">
+      <h2 class="sec">재능 등급<small>F → E → D → C → B → A → S · 모험가 등급과 별개</small></h2>
+      <div class="grow"><span class="gname">마력량</span><div class="gval" id="r-mana"></div></div>
+      <div class="grow"><span class="gname">신체능력</span><div><div class="gval" id="r-body"></div><div class="sub" id="r-bodysub"></div></div></div>
+      <div class="grow"><span class="gname" id="element-heading">원소</span><div class="chips" id="r-els" role="group" aria-labelledby="element-heading"></div></div>
+      <table class="form">
+        <tr><th scope="row">출신</th><td id="r-origin"></td></tr>
+        <tr><th scope="row">사는 곳</th><td id="r-home"></td></tr>
+      </table>
+    </div>
+    <p class="postit" style="margin:var(--s-5) var(--s-3) 0 auto;max-width:300px"><span id="r-memo"></span><span class="by">— 리네</span></p>
+
+    <div class="row-actions record-actions">
+      <button class="btn btn--ghost" type="button" id="reroll">다시 감정받기</button>
+      <button class="btn btn--ghost" type="button" id="rewrite">이름 다시 쓰기</button>
+    </div>
+
+    <div class="note-block">
+      <h2 class="sec">제타 유저노트<small>복사해서 제타 유저노트 칸에 붙여 넣기</small></h2>
+      <textarea id="persona" readonly aria-label="제타 유저노트 글"></textarea>
+      <div class="row-actions"><button class="btn" type="button" id="copy">유저노트 복사</button></div>
+    </div>
+    <p class="small">성별·나이·외모는 직접 정할 것. 같은 이름은 같은 결과가 나옴.</p>
+    <div class="row-actions"><a class="btn" href="index.html">인수인계서 메인으로 →</a></div>
+  </section>
+</main>
+
+<div class="ritual" id="ritual" hidden role="dialog" aria-modal="true" aria-label="마력 감정">
+  <div class="ritual-frame" aria-hidden="true"></div>
+  <div class="ritual-fx" aria-hidden="true"><i class="fx-rays"></i><i class="fx-beam"></i><i class="fx-ring"></i><i class="fx-ring"></i><i class="fx-ring"></i></div>
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+    <circle class="rc-ticks" cx="150" cy="150" r="141"/>
+    <path class="rc-diamonds" d="M150 3l4 6-4 6-4-6z M297 150l-6 4-6-4 6-4z M150 297l-4-6 4-6 4 6z M3 150l6-4 6 4-6 4z"/>
+    <circle class="rc-ln" cx="150" cy="150" r="134" pathLength="1"/>
+    <circle class="rc-ln l2" cx="150" cy="150" r="126" pathLength="1"/>
+    <use class="rc-cloud" href="#rc-breath"/><use class="rc-cloud" href="#rc-breath" transform="rotate(180 150 150) scale(-1 1) translate(-300 0)"/>
+    <g class="rc-petal">
+      <use href="#rc-leaf"/><use href="#rc-leaf" transform="rotate(60 150 150)"/>
+      <use href="#rc-leaf" transform="rotate(120 150 150)"/><use href="#rc-leaf" transform="rotate(180 150 150)"/>
+      <use href="#rc-leaf" transform="rotate(240 150 150)"/><use href="#rc-leaf" transform="rotate(300 150 150)"/>
+    </g>
+    <path class="rc-core-mark" d="M150 126q6 18 24 24-18 6-24 24-6-18-24-24 18-6 24-24Z M150 138l12 12-12 12-12-12Z"/>
+    <g class="rc-verdict">
+      <rect x="125" y="125" width="50" height="50" rx="5" fill="#8e3024" stroke="#e7be7f" stroke-width="1.4"/>
+      <rect x="129" y="129" width="42" height="42" rx="3" fill="none" stroke="#e7be7f" stroke-width=".7"/>
+      <text id="rc-grade" x="150" y="160"></text>
+    </g>
+    <g id="rc-nodes"></g>
+  </svg>
+  <p class="ritual-text" id="ritual-text" aria-live="polite"></p>
+  <button class="ritual-skip" type="button">건너뛰기</button>
+</div>
+
+<p class="foot">「신입 접수원, 오늘부터 출근합니다!」<br>제타 AI 채팅 작품 소개 페이지</p>
+<script src="js/data.js?v=20261209e"></script>
+<script src="js/main.js?v=20261209n"></script>
+<script src="js/idcard.js?v=20261209o"></script>
+</body>
+</html>
